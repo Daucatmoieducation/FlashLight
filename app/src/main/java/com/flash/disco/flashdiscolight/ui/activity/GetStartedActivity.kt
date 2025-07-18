@@ -1,20 +1,26 @@
-package com.example.myapplication
+package com.flash.disco.flashdiscolight.ui.activity
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.flash.disco.flashdiscolight.R
+import com.flash.disco.flashdiscolight.databinding.ActivityGetStartedBinding
+import com.flash.disco.flashdiscolight.ui.BaseActivity
 
-class SettingActivity : AppCompatActivity() {
+class GetStartedActivity : BaseActivity<ActivityGetStartedBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_setting)
+        setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    override fun getViewBinding(): ActivityGetStartedBinding {
+        return ActivityGetStartedBinding.inflate(layoutInflater)
     }
 }

@@ -3,4 +3,9 @@
     <string name="title_text_light">Text Light</string>
     <string name="title_preview">Preview</string>
     <string name="content_text_light">YOUR TEXT</string>
+    <string name="this_action_may_contain_ads">This action may contain ads</string>
+    <string name="select_language">Select language</string>
+    <string name="welcome_to_nflash_torch_pro">Welcome to \nFlash Torch Pro</string>
+    <string name="we_re_excited_to_light_up_your_life_nenjoy_the_powerful_flashlight_and_nfun_features">We\'re excited to light up your life. \nEnjoy the powerful flashlight and \nfun features.</string>
+    <string name="get_started">GET STARTED</string>
 </resources>
