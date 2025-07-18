@@ -3,6 +3,7 @@ package com.flash.disco.flashdiscolight.ui
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewbinding.ViewBinding
 import java.util.*
@@ -34,7 +35,7 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
         setContentView(binding.root)
 
         setupBackPress()
-
+        hideNavigationBar()
         setUpViews()
         observeData()
         setupAds()
@@ -89,5 +90,16 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
     open fun setUpViews() {}
 
     open fun observeData() {}
+
+
+    protected fun hideNavigationBar() {
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    or View.SYSTEM_UI_FLAG_FULLSCREEN)
+    }
 
 }

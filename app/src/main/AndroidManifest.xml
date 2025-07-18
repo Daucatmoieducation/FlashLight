@@ -26,7 +26,19 @@
             android:name=".ui.activity.SettingActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.home.MainActivity"
+            android:name=".ui.activity.HomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.GetStartedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.IntroActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.LanguageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
