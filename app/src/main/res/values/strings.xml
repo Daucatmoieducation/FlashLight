@@ -3,4 +3,6 @@
     <string name="title_text_light">Text Light</string>
     <string name="title_preview">Preview</string>
     <string name="content_text_light">YOUR TEXT</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
