@@ -5,4 +5,30 @@
     <string name="content_text_light">YOUR TEXT</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="highlight_text">Please tap <font color="#E04C2C"><b>&quot;Allow&quot;</b></font> to enjoy the full experience.</string>
+    <string name="to_sync_with_your_music_we_need_to_access_your_microphone_without_this_some_features_won_t_work">To sync with your music, we need to access your microphone. Without this, some features won\'t work.</string>
+    <string name="microphone_access_needed">Microphone Access Needed</string>
+    <string name="allow">ALLOW</string>
+    <string name="to_use_the_flashlight_we_need_your_permission">To use the flashlight, we need your permission.</string>
+    <string name="permission_needed">Permission needed</string>
+    <string name="_1_tap_permission_n2_tap_flash_torch_light_n3_select_allow">1. Tap “Permission”.\n2. Tap ”Flash Torch light”.\n3. Select “Allow”</string>
+    <string name="to_receive_call_signals_we_need_permission_to_read_your_call_state">To receive call signals, we need permission to read your call state.</string>
+    <string name="call_state_access_needed">Call State Access Needed</string>
+    <string name="settings">Settings</string>
+    <string name="notification">Notification</string>
+    <string name="automatic_on">Automatic on</string>
+    <string name="general">GENERAL</string>
+    <string name="languages">Languages</string>
+    <string name="stay_on_when_close_app">Stay on when close app</string>
+    <string name="rate_us">Rate us</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="share_with_friends">Share with friends</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="morse_code">Morse Code</string>
+    <string name="text">Text</string>
+    <string name="flashlight">FLashLight</string>
+    <string name="flash_on">Flash ON</string>
+    <string name="flash_off">Flash OFF</string>
+    <string name="flash_alerts_on_calls">Flash Alerts On Calls</string>
+    <string name="speed">SPEED</string>
 </resources>
