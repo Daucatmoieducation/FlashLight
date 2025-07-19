@@ -25,8 +25,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_notification"
-            android:paddingVertical="16dp"
-            android:orientation="vertical">
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -56,7 +58,7 @@
                 android:valueTo="1000"
                 android:value="550"
                 app:haloColor="#1C5D35"
-                app:haloRadius="0dp"
+                app:haloRadius="20dp"
                 app:trackColorInactive="#80FFFFFF"
                 app:thumbColor="@color/white"
                 android:layout_marginBottom="4dp" />
@@ -93,7 +95,7 @@
                 app:haloRadius="20dp"
                 app:trackColorInactive="#80FFFFFF"
                 app:thumbColor="@color/white"
-                android:layout_marginBottom="4dp"/>
+                android:layout_marginBottom="15dp"/>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -106,6 +108,205 @@
                 android:textStyle="bold"
                 android:layout_marginHorizontal="12dp"/>
             
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/turn_on_flashlight_for"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_notification"
+            android:paddingVertical="16dp"
+            android:paddingHorizontal="12dp"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="28dp">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_incoming_phone"
+                    android:layout_marginEnd="12dp"/>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/incoming_phone_calls"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_weight="1"/>
+                <FrameLayout
+                    android:id="@+id/switch_incoming"
+                    android:layout_width="48dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_switch_off"
+                    android:padding="5dp">
+                    <View
+                        android:id="@+id/thumb_imcoming_phone"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/bg_switch_thumb"/>
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="28dp">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_vibrate"
+                    android:layout_marginEnd="12dp"/>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vibrate"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_weight="1"/>
+                <FrameLayout
+                    android:id="@+id/switch_vibrate"
+                    android:layout_width="48dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_switch_off"
+                    android:padding="5dp">
+                    <View
+                        android:id="@+id/thumb_vibrate"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/bg_switch_thumb"/>
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_mute"
+                    android:layout_marginEnd="12dp"/>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mute"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_weight="1"/>
+                <FrameLayout
+                    android:id="@+id/switch_mute"
+                    android:layout_width="48dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_switch_off"
+                    android:padding="5dp">
+                    <View
+                        android:id="@+id/thumb_mute"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/bg_switch_thumb"/>
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginVertical="10.5dp">
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#1AFFFFFF"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/and"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:layout_marginHorizontal="8dp"/>
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#1AFFFFFF"/>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="28dp">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_battery"
+                    android:layout_marginEnd="12dp"/>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/even_the_battery_is_below_20"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_weight="1"/>
+                <FrameLayout
+                    android:id="@+id/switch_battery"
+                    android:layout_width="48dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_switch_off"
+                    android:padding="5dp">
+                    <View
+                        android:id="@+id/thumb_battery"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/bg_switch_thumb"/>
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_all_day"
+                    android:layout_marginEnd="12dp"/>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/all_day"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_weight="1"/>
+                <FrameLayout
+                    android:id="@+id/switch_all_day"
+                    android:layout_width="48dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_switch_off"
+                    android:padding="5dp">
+                    <View
+                        android:id="@+id/thumb_all_day"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/bg_switch_thumb"/>
+                </FrameLayout>
+            </LinearLayout>
+
         </LinearLayout>
     </LinearLayout>
     <View
@@ -133,12 +334,27 @@
             android:textColor="@color/white"
             android:textSize="20sp"/>
     </LinearLayout>
-    
-    <ImageView
-        android:layout_width="wrap_content"
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:src="@drawable/btn_active_flash_call"
-        android:backgroundTint="#31C76D"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="86dp"/>
+        android:layout_marginTop="80dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#31C76D"
+            android:src="@drawable/btn_active_flash_call" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tap_to_deactivate"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+    </LinearLayout>
+
 </FrameLayout>
