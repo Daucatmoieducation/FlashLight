@@ -19,7 +19,6 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -34,6 +33,15 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
 
         bottomSheetBehavior.isDraggable = false
 
+        binding.toolBarBackButton.setOnClickListener {
+            finish()
+        }
+
+//        binding.preview.setOnClickListener {
+//            binding.editTextLight.editTextLight.visibility = View.GONE
+//            binding.textLightBar.visibility = View.GONE
+//        }
+
         binding.dragHandle.setOnClickListener {
             if (bottomSheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {
                 bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
@@ -47,6 +55,7 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
                 binding.textLightBar.visibility = View.VISIBLE
             }
         }
+
     }
 
     override fun getViewBinding(): ActivityTextLightBinding {

@@ -26,7 +26,6 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
         binding.textLight.setOnClickListener{
             val intent = Intent(this,TextLightActivity::class.java)
             startActivity(intent)
-            finish()
         }
     }
 

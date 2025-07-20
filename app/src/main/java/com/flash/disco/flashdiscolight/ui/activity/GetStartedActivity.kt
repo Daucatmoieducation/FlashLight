@@ -25,7 +25,6 @@ class GetStartedActivity : BaseActivity<ActivityGetStartedBinding>() {
         binding.getStartedButton.setOnClickListener{
             val intent = Intent(this,HomeActivity::class.java)
             startActivity(intent)
-            finish()
         }
     }
 
