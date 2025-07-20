@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.disco.DetailCustomActivity"
+    android:background="#F04B35">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:src="@drawable/ic_return_arrow"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="15dp"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="5dp"
+        android:orientation="horizontal"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="30dp"
+        android:gravity="center_vertical">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_flash_on"/>
+        <com.google.android.material.slider.Slider
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            app:trackColorActive="#31C76D"
+            android:valueFrom="0"
+            android:valueTo="1000"
+            android:value="550"
+            app:haloColor="#1C5D35"
+            app:haloRadius="0dp"
+            app:trackColorInactive="#80FFFFFF"
+            app:thumbColor="@color/white" />
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_custom_color"/>
+        <com.google.android.material.slider.Slider
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            app:trackColorActive="#31C76D"
+            android:valueFrom="0"
+            android:valueTo="1000"
+            android:value="550"
+            app:haloColor="#1C5D35"
+            app:haloRadius="0dp"
+            app:trackColorInactive="#80FFFFFF"
+            app:thumbColor="@color/white" />
+    </LinearLayout>
+
+</RelativeLayout>

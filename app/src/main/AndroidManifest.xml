@@ -17,6 +17,15 @@
             android:name=".ui.activity.TextLightActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.disco.DetailSirenActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.disco.DetailCustomActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.disco.DetailDiscoActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activity.FlashCallActivity"
             android:exported="false" />
         <activity
