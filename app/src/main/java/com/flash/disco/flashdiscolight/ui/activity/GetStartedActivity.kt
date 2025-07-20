@@ -1,5 +1,6 @@
 package com.flash.disco.flashdiscolight.ui.activity
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -17,6 +18,14 @@ class GetStartedActivity : BaseActivity<ActivityGetStartedBinding>() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+    }
+
+    override fun setUpViews(){
+        binding.getStartedButton.setOnClickListener{
+            val intent = Intent(this,HomeActivity::class.java)
+            startActivity(intent)
+            finish()
         }
     }
 

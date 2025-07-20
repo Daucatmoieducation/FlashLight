@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M0 8c0-4.42 3.58-8 8-8h24c4.42 0 8 3.58 8 8v24c0 4.42-3.58 8-8 8h-24c-4.42 0-8-3.58-8-8z"/>
+    <path
+        android:strokeColor="#FF030408"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20 14c0 0.53 0.21 1.04 0.59 1.41C20.96 15.8 21.47 16 22 16c0.53 0 1.04-0.21 1.41-0.59C23.8 15.04 24 14.53 24 14m-4 0c0-0.53 0.21-1.04 0.59-1.41C20.96 12.2 21.47 12 22 12c0.53 0 1.04 0.21 1.41 0.59C23.8 12.96 24 13.47 24 14m-4 0h-8m12 0h4m-14 6c0 0.53 0.21 1.04 0.59 1.41C14.96 21.8 15.47 22 16 22c0.53 0 1.04-0.21 1.41-0.59C17.8 21.04 18 20.53 18 20m-4 0c0-0.53 0.21-1.04 0.59-1.41C14.96 18.2 15.47 18 16 18c0.53 0 1.04 0.21 1.41 0.59C17.8 18.96 18 19.47 18 20m-4 0h-2m6 0h10m-5 6c0 0.53 0.21 1.04 0.59 1.41C23.96 27.8 24.47 28 25 28c0.53 0 1.04-0.21 1.41-0.59C26.8 27.04 27 26.53 27 26m-4 0c0-0.53 0.21-1.04 0.59-1.41C23.96 24.2 24.47 24 25 24c0.53 0 1.04 0.21 1.41 0.59C26.8 24.96 27 25.47 27 26m-4 0H12m15 0h1"/>
+</vector>
