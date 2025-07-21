@@ -1,32 +1,47 @@
 package com.flash.disco.flashdiscolight.ui.fragment.dialog
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.Gravity
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.DialogFragment
 import com.flash.disco.flashdiscolight.R
+import com.flash.disco.flashdiscolight.databinding.FragmentPermissionCallStateBinding
+import com.flash.disco.flashdiscolight.databinding.FragmentPermissionMicroBinding
+import com.flash.disco.flashdiscolight.interfaces.PermissionGrantedCallBack
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [PermissionCallStateFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class PermissionCallStateFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+class PermissionCallStateFragment : DialogFragment() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    private lateinit var binding: FragmentPermissionCallStateBinding
+
+    private var callback: PermissionGrantedCallBack? = null
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is PermissionGrantedCallBack) {
+            callback = context
+        }
+    }
+
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            callback?.onPermissionGranted()
+            dismiss()
+        }
+        else {
+            dismiss()
         }
     }
 
@@ -34,27 +49,47 @@ class PermissionCallStateFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_permission_call_state, container, false)
+        binding= FragmentPermissionCallStateBinding.inflate(layoutInflater,container,false)
+        return binding.root
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment PermissionCallStateFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            PermissionCallStateFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setBackgroundDrawableResource(android.R.color.transparent)
+
+            attributes = attributes.apply {
+                gravity = Gravity.BOTTOM
             }
+
+        }
     }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.allowBtn.setOnClickListener {
+            handleMicroPermission()
+        }
+    }
+
+    private fun handleMicroPermission() {
+        val permission = Manifest.permission.READ_PHONE_STATE
+        when {
+            ContextCompat.checkSelfPermission(requireContext(), permission) == PackageManager.PERMISSION_GRANTED -> {
+                Toast.makeText(requireContext(), "Đã có quyền", Toast.LENGTH_SHORT).show()
+                dismiss()
+            }
+            shouldShowRequestPermissionRationale(permission) -> {
+                dismiss()
+                val dialog = PermissionFragment()
+                dialog.show(requireActivity().supportFragmentManager, "PermissionDialog")
+            }
+            else -> {
+                requestPermissionLauncher.launch(permission)
+            }
+        }
+    }
+
 }

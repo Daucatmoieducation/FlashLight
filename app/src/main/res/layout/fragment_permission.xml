@@ -41,6 +41,7 @@
             android:layout_marginBottom="16dp"/>
 
         <TextView
+            android:id="@+id/allow_btn"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:text="@string/allow"

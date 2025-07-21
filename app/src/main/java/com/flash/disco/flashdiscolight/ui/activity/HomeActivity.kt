@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.flash.disco.flashdiscolight.databinding.ActivityHomeBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import kotlin.math.abs
+import com.flash.disco.flashdiscolight.ui.disco.DiscoLightActivity
 
 class HomeActivity : BaseActivity<ActivityHomeBinding>(), SensorEventListener {
     private lateinit var sensorManager: SensorManager
@@ -22,6 +23,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(), SensorEventListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(binding.root)
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
     }
 
@@ -88,6 +90,22 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(), SensorEventListener {
         binding.textLight.setOnClickListener {
             val intent = Intent(this, TextLightActivity::class.java)
             startActivity(intent)
+        }
+        binding.morseCode.setOnClickListener{
+            startActivity(Intent(this,MorseCodeActivity::class.java))
+        }
+        binding.discoLight.setOnClickListener{
+            startActivity(Intent(this,DiscoLightActivity::class.java))
+        }
+        binding.homeSetting.setOnClickListener{
+            startActivity(Intent(this,SettingActivity::class.java))
+        }
+        binding.flashCall.setOnClickListener{
+            startActivity(Intent(this,FlashCallActivity::class.java))
+        }
+
+        binding.flashLight.setOnClickListener{
+            startActivity(Intent(this,FlashLightActivity::class.java))
         }
     }
 

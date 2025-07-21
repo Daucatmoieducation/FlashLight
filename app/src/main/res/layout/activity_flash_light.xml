@@ -7,7 +7,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.activity.FlashLightActivity"
-    android:background="@drawable/bg_morse_code">
+    android:background="@drawable/bg_morse_code"
+    android:clipChildren="false"
+    android:clipToPadding="false">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,6 +18,7 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="15dp">
         <ImageView
+            android:id="@+id/back_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_return_arrow"
@@ -32,7 +35,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="15dp">
+        android:paddingHorizontal="15dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -40,6 +45,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="8dp"/>
         <ImageView
+            android:id="@+id/icon_on_off"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_energy_off"
@@ -50,20 +56,48 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center"
-            android:layout_marginBottom="16dp">
-            <ImageView
+            android:layout_marginBottom="16dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+                <ImageView
+                    android:id="@+id/sos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/btn_sos_off"
+                    android:scaleType="center"/>
+            </FrameLayout>
+
+            <FrameLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/btn_sos_off"/>
-            <ImageView
+                android:layout_marginHorizontal="40dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+                <ImageView
+                    android:id="@+id/flash"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/btn_flash_off"
+                    android:scaleType="center"/>
+            </FrameLayout>
+
+            <FrameLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/btn_flash_off"
-                android:layout_marginHorizontal="40dp"/>
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/btn_dj_off"/>
+                android:clipChildren="false"
+                android:clipToPadding="false">
+                <ImageView
+                    android:id="@+id/dj"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/btn_dj_off"
+                    android:scaleType="center"/>
+            </FrameLayout>
         </LinearLayout>
     </LinearLayout>
 
@@ -83,23 +117,38 @@
             android:layout_height="0dp"
             android:layout_weight="1"/>
         <TextView
+            android:id="@+id/value_flash_on"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="550 ms"
             android:textColor="@color/white" />
     </LinearLayout>
-    <com.google.android.material.slider.Slider
-        android:layout_width="match_parent"
+    <FrameLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:trackColorActive="#31C76D"
-        android:valueFrom="0"
-        android:valueTo="1000"
-        android:value="550"
-        app:haloColor="#1C5D35"
-        app:haloRadius="0dp"
-        app:trackColorInactive="#80FFFFFF"
-        app:thumbColor="@color/white"
-        android:layout_marginBottom="4dp" />
+        android:layout_marginBottom="4dp">
+        <com.google.android.material.slider.Slider
+            android:id="@+id/slider_flash_on"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:trackColorActive="#31C76D"
+            android:valueFrom="0"
+            android:valueTo="1000"
+            android:value="550"
+            app:haloColor="#28B66D"
+            app:haloRadius="0dp"
+            app:trackColorInactive="#80FFFFFF"
+            app:thumbColor="@color/white"
+            app:labelBehavior="gone" />
+        <View
+            android:id="@+id/unable_flash_on"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:background="#80000000"
+            android:layout_gravity="center_vertical"
+            android:visibility="gone"
+            android:clickable="true"/>
+    </FrameLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -116,22 +165,36 @@
             android:layout_height="0dp"
             android:layout_weight="1"/>
         <TextView
+            android:id="@+id/value_flash_off"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="200 ms"
             android:textColor="@color/white" />
     </LinearLayout>
-    <com.google.android.material.slider.Slider
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:trackColorActive="#31C76D"
-        app:trackHeight="4dp"
-        android:valueFrom="0"
-        android:valueTo="1000"
-        android:value="200"
-        app:haloColor="#1C5D35"
-        app:haloRadius="20dp"
-        app:trackColorInactive="#80FFFFFF"
-        app:thumbColor="@color/white" />
-
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.google.android.material.slider.Slider
+            android:id="@+id/slider_flash_off"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:trackColorActive="#31C76D"
+            app:trackHeight="4dp"
+            android:valueFrom="0"
+            android:valueTo="1000"
+            android:value="200"
+            app:haloColor="#28B66D"
+            app:haloRadius="20dp"
+            app:trackColorInactive="#80FFFFFF"
+            app:thumbColor="@color/white"
+            app:labelBehavior="gone"/>
+        <View
+            android:id="@+id/unable_flash_off"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:background="#80000000"
+            android:layout_gravity="center_vertical"
+            android:visibility="gone"
+            android:clickable="true"/>
+    </FrameLayout>
 </LinearLayout>
