@@ -47,12 +47,26 @@ class LanguageAdapter(
         holder.itemView.setOnClickListener {
             val currentPosition = holder.adapterPosition
             if (currentPosition == RecyclerView.NO_POSITION) return@setOnClickListener
+            if (currentPosition == selectedPosition) return@setOnClickListener
 
             val previousPosition = selectedPosition
             selectedPosition = currentPosition
-            if (previousPosition != -1) notifyItemChanged(previousPosition)
-            notifyItemChanged(selectedPosition)
+
+            notifyItemChanged(previousPosition, true)
+            notifyItemChanged(selectedPosition, true)
+
             selectedItem(selectedPosition)
+        }
+    }
+
+    override fun onBindViewHolder(holder: LanguageViewHolder, position: Int, payloads: MutableList<Any>) {
+        if (payloads.isNotEmpty()) {
+            holder.radioButton.setImageResource(
+                if (position == selectedPosition) R.drawable.button_radio_selected
+                else R.drawable.button_radio
+            )
+        } else {
+            super.onBindViewHolder(holder, position, payloads)
         }
     }
 

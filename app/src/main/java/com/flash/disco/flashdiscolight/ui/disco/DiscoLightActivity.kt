@@ -26,5 +26,13 @@ class DiscoLightActivity : BaseActivity<ActivityDiscoLightBinding>() {
                 dialog.show(supportFragmentManager, "PermissionMicroDialog")
             }
         }
+
+        binding.siren.setOnClickListener {
+            startActivity(Intent(this, DetailSirenActivity::class.java))
+        }
+
+        binding.backBtn.setOnClickListener {
+            finish()
+        }
     }
 }

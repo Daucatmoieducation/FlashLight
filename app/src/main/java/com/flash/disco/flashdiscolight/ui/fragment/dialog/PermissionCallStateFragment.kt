@@ -1,8 +1,10 @@
 package com.flash.disco.flashdiscolight.ui.fragment.dialog
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.Gravity
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -14,16 +16,28 @@ import androidx.fragment.app.DialogFragment
 import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.FragmentPermissionCallStateBinding
 import com.flash.disco.flashdiscolight.databinding.FragmentPermissionMicroBinding
+import com.flash.disco.flashdiscolight.interfaces.PermissionGrantedCallBack
 
 
 class PermissionCallStateFragment : DialogFragment() {
 
     private lateinit var binding: FragmentPermissionCallStateBinding
 
+    private var callback: PermissionGrantedCallBack? = null
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is PermissionGrantedCallBack) {
+            callback = context
+        }
+    }
+
+
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted: Boolean ->
         if (isGranted) {
+            callback?.onPermissionGranted()
             dismiss()
         }
         else {
@@ -37,6 +51,19 @@ class PermissionCallStateFragment : DialogFragment() {
     ): View? {
         binding= FragmentPermissionCallStateBinding.inflate(layoutInflater,container,false)
         return binding.root
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setBackgroundDrawableResource(android.R.color.transparent)
+
+            attributes = attributes.apply {
+                gravity = Gravity.BOTTOM
+            }
+
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

@@ -3,6 +3,7 @@ package com.flash.disco.flashdiscolight.ui.fragment.dialog
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.Gravity
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -43,6 +44,19 @@ class PermissionMicroFragment : DialogFragment() {
 
         binding.allowBtn.setOnClickListener {
             handleMicroPermission()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setBackgroundDrawableResource(android.R.color.transparent)
+
+            attributes = attributes.apply {
+                gravity = Gravity.BOTTOM
+            }
+
         }
     }
 

@@ -12,7 +12,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>() {
         setContentView(binding.root)
         setUpViews()
     }
-
     override fun setUpViews(){
         val viewPager = binding.viewPager
         val nextText = binding.nextIntro1

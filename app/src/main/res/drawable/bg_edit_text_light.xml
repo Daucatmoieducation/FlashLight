@@ -1,0 +1,56 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="714dp"
+    android:viewportWidth="360"
+    android:viewportHeight="714">
+
+    <group>
+        <path
+            android:fillAlpha="0.95"
+            android:pathData="M18.5 157A118.5 119.5 0 1 0 18.5 396 118.5 119.5 0 1 0 18.5 157z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="0"
+                    android:centerY="0"
+                    android:gradientRadius="1">
+                    <item
+                        android:color="#FF31C76D"
+                        android:offset="0"/>
+                    <item
+                        android:color="#2631C76D"
+                        android:offset="1"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillAlpha="0.95"
+            android:pathData="M276.5 61A94.5 95.5 0 1 0 276.5 252 94.5 95.5 0 1 0 276.5 61z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="0"
+                    android:centerY="0"
+                    android:gradientRadius="1">
+                    <item
+                        android:color="#FF31C76D"
+                        android:offset="0"/>
+                    <item
+                        android:color="#2631C76D"
+                        android:offset="1"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#0D000000"
+            android:fillAlpha="0.95"
+            android:pathData="M0 0H360V688H0z"/>
+    </group>
+    <path
+        android:fillAlpha="0.95"
+        android:strokeColor="#0DFFFFFF"
+        android:strokeAlpha="0.95"
+        android:strokeWidth="2"
+        android:pathData="M24 1h312c12.7 0 23 10.3 23 23v689H1V24C1 11.3 11.3 1 24 1Z"/>
+</vector>

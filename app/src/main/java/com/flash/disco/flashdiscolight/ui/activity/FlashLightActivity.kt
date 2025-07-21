@@ -1,15 +1,25 @@
 package com.flash.disco.flashdiscolight.ui.activity
 
+import android.content.Context
+import android.hardware.camera2.CameraAccessException
+import android.hardware.camera2.CameraManager
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.view.View
+import android.widget.ImageView
 import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.ActivityFlashLightBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class FlashLightActivity : BaseActivity<ActivityFlashLightBinding>() {
+
+    private var selectedButton: ImageView? = null
+    private var isBlinking = false
+    private var blinkJob: Job? = null
 
     override fun getViewBinding(): ActivityFlashLightBinding =ActivityFlashLightBinding.inflate(layoutInflater)
 
@@ -19,7 +29,127 @@ class FlashLightActivity : BaseActivity<ActivityFlashLightBinding>() {
     }
 
     override fun setUpViews() {
+        val buttons = listOf(binding.sos, binding.flash, binding.dj)
+
+        for (button in buttons) {
+            button.setOnClickListener {
+                if (selectedButton == button) {
+                    button.isSelected = false
+                    binding.iconOnOff.setImageResource(R.drawable.ic_energy_off)
+                    binding.unableFlashOn.visibility=View.GONE
+                    binding.unableFlashOff.visibility=View.GONE
+                    stopBlinking()
+                    selectedButton = null
+                } else {
+                    selectedButton?.isSelected = false
+                    button.isSelected = true
+                    binding.iconOnOff.setImageResource(R.drawable.ic_energy_on)
+                    selectedButton = button
+                }
+
+                updateButtonStyles(buttons)
+            }
+        }
+
+        binding.sliderFlashOn.addOnChangeListener { slider, value, fromUser ->
+            binding.valueFlashOn.text = value.toInt().toString() + " ms"
+            if (isBlinking) {
+                startBlinking(binding.sliderFlashOn.value.toLong(), binding.sliderFlashOff.value.toLong())
+            }
+        }
+
+        binding.sliderFlashOff.addOnChangeListener { slider, value, fromUser ->
+            binding.valueFlashOff.text = value.toInt().toString() + " ms"
+            if (isBlinking) {
+                startBlinking(binding.sliderFlashOn.value.toLong(), binding.sliderFlashOff.value.toLong())
+            }
+        }
+
+        binding.backBtn.setOnClickListener {
+            stopBlinking()
+            finish()
+        }
 
     }
 
+    private fun updateButtonStyles(buttons: List<ImageView>) {
+        var valueFlashOn = binding.sliderFlashOn.value
+        var valueFlashOff = binding.sliderFlashOff.value
+
+        for (btn in buttons) {
+            if (btn.isSelected) {
+                when (btn.id) {
+                    R.id.sos -> {
+                        btn.setImageResource(R.drawable.btn_sos_on)
+                        binding.unableFlashOn.visibility=View.VISIBLE
+                        binding.unableFlashOff.visibility=View.VISIBLE
+                        binding.sliderFlashOn.value = 100f
+                        binding.sliderFlashOff.value = 100f
+                        startBlinking(100, 100)
+                    }
+
+                    R.id.flash -> {
+                        binding.unableFlashOn.visibility=View.GONE
+                        binding.unableFlashOff.visibility=View.GONE
+                        btn.setImageResource(R.drawable.btn_flash_on)
+                        startBlinking(valueFlashOn.toLong(), valueFlashOff.toLong())
+                    }
+                    R.id.dj -> {
+                        btn.setImageResource(R.drawable.btn_dj_on)
+                        binding.unableFlashOn.visibility=View.VISIBLE
+                        binding.unableFlashOff.visibility=View.VISIBLE
+                        binding.sliderFlashOn.value = 50f
+                        binding.sliderFlashOff.value = 50f
+                        startBlinking(50, 50)
+                    }
+                }
+            } else {
+                when (btn.id) {
+                    R.id.sos -> btn.setImageResource(R.drawable.btn_sos_off)
+                    R.id.flash -> btn.setImageResource(R.drawable.btn_flash_off)
+                    R.id.dj -> btn.setImageResource(R.drawable.btn_dj_off)
+                }
+            }
+        }
+
+    }
+
+    fun startBlinking(flashOnDuration: Long, flashOffDuration: Long) {
+        stopBlinking()
+        isBlinking = true
+
+        val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
+        val cameraId = cameraManager.cameraIdList.first()
+
+        blinkJob = CoroutineScope(Dispatchers.Default).launch {
+            try {
+                while (isBlinking) {
+                    cameraManager.setTorchMode(cameraId, true)
+                    delay(flashOnDuration)
+                    cameraManager.setTorchMode(cameraId, false)
+                    delay(flashOffDuration)
+                }
+            } catch (e: CameraAccessException) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    fun stopBlinking() {
+        isBlinking = false
+        blinkJob?.cancel()
+
+        try {
+            val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
+            val cameraId = cameraManager.cameraIdList.first()
+            cameraManager.setTorchMode(cameraId, false)
+        } catch (e: CameraAccessException) {
+            e.printStackTrace()
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopBlinking()
+    }
 }
