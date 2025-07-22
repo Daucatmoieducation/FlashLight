@@ -1,21 +1,22 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/edit_text_light"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/edit_text_light"
     android:layout_width="match_parent"
+    android:background="@color/transparent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/primary_background"
-        android:orientation="vertical"
-        android:paddingHorizontal="15dp">
+        android:orientation="vertical">
 
         <EditText
             android:id="@+id/text_input"
             android:layout_width="match_parent"
             android:layout_height="44dp"
+            android:layout_marginHorizontal="15dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_edit_text"
             android:hint="@string/your_text"
@@ -27,6 +28,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="15dp"
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
@@ -36,70 +38,114 @@
                 android:layout_marginBottom="12dp"
                 android:text="@string/text_color"
                 android:textColor="@color/white"
-                android:textSize="14dp" />
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/first_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_color_clicked"
-                    android:padding="4dp"
-                    android:src="@drawable/color_white" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                <ImageView
-                    android:id="@+id/second_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_green" />
+                    <ImageView
+                        android:id="@+id/first_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_color_clicked"
+                        android:padding="4dp"
+                        android:src="@drawable/color_white" />
+                </FrameLayout>
 
-                <ImageView
-                    android:id="@+id/thr_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_blue" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                <ImageView
-                    android:id="@+id/four_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_yellow" />
+                    <ImageView
+                        android:id="@+id/second_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_green" />
+                </FrameLayout>
 
-                <ImageView
-                    android:id="@+id/f_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_pig" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                <ImageView
-                    android:id="@+id/six_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_ff39" />
+                    <ImageView
+                        android:id="@+id/thr_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_blue" />
+                </FrameLayout>
 
-                <ImageView
-                    android:id="@+id/more_text_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="8dp"
-                    android:src="@drawable/color_more" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/four_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_yellow" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/f_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_pig" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/six_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_ff39" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/more_text_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_more" />
+                </FrameLayout>
             </LinearLayout>
-
         </LinearLayout>
 
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="15dp"
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
@@ -109,90 +155,158 @@
                 android:layout_marginBottom="12dp"
                 android:text="@string/background_color"
                 android:textColor="@color/white"
-                android:textSize="14dp" />
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/first_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_color_clicked"
-                    android:padding="4dp"
-                    android:src="@drawable/color_black" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                <ImageView
-                    android:id="@+id/second_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_purple" />
+                    <ImageView
+                        android:id="@+id/first_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_color_clicked"
+                        android:padding="4dp"
+                        android:src="@drawable/color_black" />
+                </FrameLayout>
 
-                <ImageView
-                    android:id="@+id/thr_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_red" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                <ImageView
-                    android:id="@+id/four_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_002" />
+                    <ImageView
+                        android:id="@+id/second_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_purple" />
+                </FrameLayout>
 
-                <ImageView
-                    android:id="@+id/f_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_yellow" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                <ImageView
-                    android:id="@+id/six_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="8dp"
-                    android:src="@drawable/color_3e8c00" />
+                    <ImageView
+                        android:id="@+id/thr_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_red" />
+                </FrameLayout>
 
-                <ImageView
-                    android:id="@+id/more_bg_color"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="8dp"
-                    android:src="@drawable/color_more" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/four_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_002" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/f_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_yellow" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/six_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_3e8c00" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/more_bg_color"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/color_more" />
+                </FrameLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Text size"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
-
-        <SeekBar
-            android:id="@+id/seekBarTextSize"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="0dp"
-            android:max="100"
-            android:paddingStart="0dp"
-            android:paddingEnd="0dp"
-            android:progress="60"
-            android:progressBackgroundTint="#FFFFFF"
-            android:progressTint="#00FF66"
-            android:thumbTint="#FFFFFF" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="15dp"
+            android:layout_marginTop="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_size"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <ScrollView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/text_size_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="6"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/text_size"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="1"
+            android:value="6"
+            android:valueFrom="1"
+            android:valueTo="10"
+            app:haloColor="#1C5D35"
+            app:haloRadius="0dp"
+            app:labelBehavior="gone"
+            app:thumbColor="@color/white"
+            app:tickVisible="false"
+            app:trackColorActive="#31C76D"
+            app:trackColorInactive="#80FFFFFF" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="15dp"
             android:layout_marginTop="24dp">
 
             <TextView
@@ -208,6 +322,7 @@
                 android:layout_weight="1" />
 
             <TextView
+                android:id="@+id/brightness_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/_60"
@@ -215,24 +330,24 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <SeekBar
-            android:id="@+id/seekBarBrightness"
+        <com.google.android.material.slider.Slider
+            android:id="@+id/brightness"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="0dp"
-            android:max="100"
-            android:paddingStart="0dp"
-            android:paddingEnd="0dp"
-
-            android:progress="60"
-            android:progressBackgroundTint="#FFFFFF"
-            android:progressTint="#00FF66"
-            android:thumbTint="#FFFFFF" />
+            android:value="60"
+            android:valueFrom="1"
+            android:valueTo="100"
+            app:haloColor="#1C5D35"
+            app:haloRadius="0dp"
+            app:labelBehavior="gone"
+            app:thumbColor="@color/white"
+            app:trackColorActive="#31C76D"
+            app:trackColorInactive="#80FFFFFF" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="15dp"
             android:layout_marginTop="24dp">
 
             <TextView
@@ -248,6 +363,7 @@
                 android:layout_weight="1" />
 
             <TextView
+                android:id="@+id/speed_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="6"
@@ -255,19 +371,22 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <SeekBar
-            android:id="@+id/seekBarSpeed"
+        <com.google.android.material.slider.Slider
+            android:id="@+id/speed"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="0dp"
-            android:max="100"
-            android:paddingStart="0dp"
-            android:paddingEnd="0dp"
-            android:progress="60"
-            android:progressBackgroundTint="#FFFFFF"
-            android:progressTint="#00FF66"
-            android:thumbTint="#FFFFFF" />
+            android:stepSize="1"
+            android:value="6"
+            android:valueFrom="1"
+            android:valueTo="10"
+            app:haloColor="#1C5D35"
+            app:haloRadius="0dp"
+            app:labelBehavior="gone"
+            app:thumbColor="@color/white"
+            app:tickVisible="false"
+            app:trackColorActive="#31C76D"
+            app:trackColorInactive="#80FFFFFF" />
+
     </LinearLayout>
 
 </LinearLayout>

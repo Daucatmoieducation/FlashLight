@@ -6,7 +6,7 @@
     <group>
         <group>
             <path
-                android:strokeColor="#FFE04C2C"
+                android:strokeColor="#FFFFFFFF"
                 android:strokeWidth="1"
                 android:strokeMiterLimit="10"
                 android:pathData="M73.75 20v7.01"/>
@@ -38,18 +38,5 @@
         <path
             android:fillColor="#FFFFFFFF"
             android:pathData="M144.52 73.31h-2.1v2.82h-1.33v-2.82h-2.22v3.18h-1.37v-4.86h8.39v4.86h-1.37v-3.18Z"/>
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="M81.4 75h-1.96L68.6 58.54V75h-1.96V55.43h1.96l10.84 16.43V55.43h1.96V75Z"/>
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="M66.97 89.1c0-1.84 0.3-3.27 0.9-4.3 0.6-1.03 1.64-1.54 3.13-1.54 1.48 0 2.52 0.51 3.12 1.55 0.6 1.02 0.9 2.45 0.9 4.29 0 1.86-0.3 3.31-0.9 4.35C73.52 94.48 72.48 95 71 95c-1.5 0-2.54-0.52-3.14-1.55-0.6-1.04-0.9-2.49-0.9-4.35Zm6.6 0c0-0.93-0.06-1.72-0.19-2.36-0.11-0.65-0.36-1.17-0.75-1.56-0.37-0.4-0.91-0.6-1.63-0.6-0.72 0-1.28 0.2-1.66 0.6-0.38 0.4-0.63 0.91-0.76 1.56-0.11 0.64-0.17 1.43-0.17 2.36 0 0.96 0.06 1.76 0.17 2.41 0.13 0.65 0.38 1.18 0.76 1.57 0.38 0.4 0.94 0.6 1.66 0.6s1.26-0.2 1.63-0.6c0.39-0.4 0.64-0.92 0.75-1.57 0.13-0.65 0.2-1.45 0.2-2.41Z"/>
-        <path
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
-            android:pathData="M79.5 83.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5z"/>
-        <path
-            android:fillColor="#FFE04C2C"
-            android:pathData="M73.1 35.9c0.38-0.67 1.34-0.67 1.73 0l4.5 7.8c0.45 0.77-0.27 1.7-1.13 1.46l-3.97-1.09c-0.18-0.05-0.36-0.05-0.53 0l-3.97 1.09c-0.86 0.23-1.58-0.7-1.13-1.47l4.5-7.79Z"/>
     </group>
 </vector>

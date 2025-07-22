@@ -17,7 +17,6 @@ import com.flash.disco.flashdiscolight.databinding.ActivityFlashCallBinding
 import com.flash.disco.flashdiscolight.service.FlashMonitorService
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import com.flash.disco.flashdiscolight.ui.fragment.dialog.PermissionCallStateFragment
-import com.flash.disco.flashdiscolight.ui.viewmodel.StateViewModel
 import com.flash.disco.flashdiscolight.utils.FlashSettings
 import com.flash.disco.flashdiscolight.utils.dp
 import kotlinx.coroutines.CoroutineScope
