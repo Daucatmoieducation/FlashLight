@@ -6,10 +6,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.core.animation.ValueAnimator
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.flash.disco.flashdiscolight.databinding.ActivityHomeBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import kotlin.math.abs
