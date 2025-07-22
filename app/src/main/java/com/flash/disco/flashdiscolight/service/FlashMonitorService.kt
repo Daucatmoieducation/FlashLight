@@ -27,6 +27,7 @@ class FlashMonitorService : Service() {
     companion object{
         var isRunning = false
     }
+
     private lateinit var handler: Handler
     private var isPhoneRinging=false
 
