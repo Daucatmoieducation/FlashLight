@@ -93,7 +93,7 @@ class FlashCallActivity : BaseActivity<ActivityFlashCallBinding>() {
                     binding.onOffBtn.setImageResource(R.drawable.btn_activate_flash_call)
                     binding.deactivateLayer.visibility=View.GONE
                     binding.bgActivateBtn.visibility=View.VISIBLE
-                    ContextCompat.startForegroundService(this, Intent(this,FlashMonitorService::class.java))
+                    ContextCompat.startForegroundService(this, Intent(this, FlashMonitorService::class.java))
                 }
                 else{
                     binding.onOffBtn.setImageResource(R.drawable.btn_deactivate_flash_call)
