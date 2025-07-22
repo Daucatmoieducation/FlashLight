@@ -1,5 +1,6 @@
 package com.flash.disco.flashdiscolight.ui.activity
 
+import android.graphics.Color
 import android.os.Bundle
 import android.text.TextPaint
 import android.view.Gravity
@@ -14,6 +15,8 @@ import com.flash.disco.flashdiscolight.R.drawable.ic_up
 import com.flash.disco.flashdiscolight.databinding.ActivityTextLightBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.skydoves.colorpickerview.ColorPickerDialog
+import com.skydoves.colorpickerview.listeners.ColorEnvelopeListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,29 +26,48 @@ import kotlinx.coroutines.launch
 
 class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
 
+    private var currentColor: Int = Color.parseColor("#FFFFFF")
     private var blinkDelay: Long = 1000
     private var textSize: Int = 0
+    private var isShowing: Boolean = true
+    private lateinit var textColorViews: List<View>
+    private lateinit var bgColorViews: List<View>
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        setToolBar()
         binding.text.post {
-            val textView = binding.text
-            val container = binding.rotatedContainer
-
-            val rotatedWidth = container.height
-            val rotatedHeight = container.width
-
-            textView.rotation = 90f
-
-            val params = FrameLayout.LayoutParams(rotatedWidth, rotatedHeight)
-            params.gravity = Gravity.CENTER
-            textView.layoutParams = params
+            rotateTextView()
         }
-
 
     }
 
+    private fun setToolBar() {
+        binding.toolBar.toolbarTitle.text = "Text Light"
+        binding.toolBar.preview.visibility = View.VISIBLE
+    }
+
     override fun setUpViews() {
+
+        textColorViews = listOf(
+            binding.editTextLight.firstTextColor,
+            binding.editTextLight.secondTextColor,
+            binding.editTextLight.thrTextColor,
+            binding.editTextLight.fourTextColor,
+            binding.editTextLight.fTextColor,
+            binding.editTextLight.sixTextColor,
+            binding.editTextLight.moreTextColor
+        )
+        bgColorViews = listOf(
+            binding.editTextLight.firstBgColor,
+            binding.editTextLight.secondBgColor,
+            binding.editTextLight.thrBgColor,
+            binding.editTextLight.fourBgColor,
+            binding.editTextLight.fBgColor,
+            binding.editTextLight.sixBgColor,
+            binding.editTextLight.moreBgColor
+        )
+
         textSize = binding.editTextLight.textSize.value.toInt()
 
         val bottomSheetBehavior: BottomSheetBehavior<FrameLayout> =
@@ -55,37 +77,24 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
 
         bottomSheetBehavior.isDraggable = false
 
-        binding.toolBarBackButton.setOnClickListener {
+        binding.toolBar.backButton.setOnClickListener {
             finish()
         }
 
-        binding.preview.setOnClickListener {
-            binding.standardBottomSheet.visibility = View.GONE
-            binding.textLightBar.visibility = View.GONE
-            startBlinking(blinkDelay, binding.text, R.color.black)
+        binding.toolBar.preview.setOnClickListener {
+            startBlinking(blinkDelay, binding.text, currentColor)
         }
 
         binding.dragHandle.setOnClickListener {
-            if (bottomSheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {
-                binding.topAppBar.visibility = View.GONE
-                bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
-                binding.dragHandle.setImageResource(ic_up)
-                binding.editTextLight.editTextLight.visibility = View.GONE
-            } else {
-                binding.topAppBar.visibility = View.VISIBLE
-                bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
-                binding.dragHandle.setImageResource(ic_down)
-                binding.editTextLight.editTextLight.visibility = View.VISIBLE
-            }
+            isShowing = !isShowing
+            previewStarting(false, isShowing)
         }
 
 
         binding.editTextLight.textInput.addTextChangedListener {
-            val text = it.toString()
-            binding.text.text = text
+            binding.text.text = it.toString()
             binding.text.post {
-                val textSize = getTextSizeByPercentage(binding.text, text, textSize.toFloat())
-                binding.text.textSize = textSize
+                updateAutoTextSize()
             }
 
         }
@@ -93,12 +102,10 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
 
 
         binding.editTextLight.textSize.addOnChangeListener { _, value, _ ->
-            val text = binding.editTextLight.textInput.text.toString()
             binding.editTextLight.textSizeText.text = value.toInt().toString()
             textSize = value.toInt()
             binding.text.post {
-                val textSize = getTextSizeByPercentage(binding.text, text, textSize.toFloat())
-                binding.text.textSize = textSize
+                updateAutoTextSize()
             }
         }
 
@@ -115,7 +122,33 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
             blinkDelay = (value * 200).toLong()
         }
 
+        onClickColor()
 
+    }
+
+    private fun previewStarting(isPreview: Boolean = false, isShowing: Boolean = true) {
+        if (isShowing) showBottomSheet() else hideBottomSheet(isPreview)
+    }
+
+    private fun showBottomSheet() {
+        blinkJob?.cancel()
+        binding.toolBarLayout.visibility = View.VISIBLE
+        BottomSheetBehavior.from(binding.standardBottomSheet).state =
+            BottomSheetBehavior.STATE_EXPANDED
+        binding.dragHandle.setImageResource(ic_down)
+        binding.editTextLight.editTextLight.visibility = View.VISIBLE
+        binding.editTextLightLayout.setBackgroundResource(R.drawable.bg_text_light_edit)
+    }
+
+    private fun hideBottomSheet(isPreview: Boolean) {
+        BottomSheetBehavior.from(binding.standardBottomSheet).state =
+            BottomSheetBehavior.STATE_COLLAPSED
+        binding.dragHandle.setImageResource(ic_up)
+        binding.editTextLight.editTextLight.visibility = View.GONE
+        if (isPreview) {
+            binding.toolBarLayout.visibility = View.GONE
+            binding.editTextLightLayout.setBackgroundResource(R.color.transparent)
+        }
     }
 
     private fun getTextSizeByPercentage(
@@ -124,11 +157,12 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
         percentage: Float
     ): Float {
 
-        val scaleFactor = 0.6f
-        val availableLength = textView.height.toFloat() - textView.paddingTop - textView.paddingBottom
+        val scaleFactor = 0.4f
+        val availableLength =
+            textView.height.toFloat() - textView.paddingTop - textView.paddingBottom
         if (availableLength <= 0 || text.isEmpty()) return 10f
 
-        val targetLength = availableLength * (percentage / 10f)*scaleFactor
+        val targetLength = availableLength * (percentage / 10f) * scaleFactor
 
         val paint = TextPaint(textView.paint)
 
@@ -148,24 +182,166 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
     }
 
 
-
-
     private var blinkJob: Job? = null
 
-    private fun startBlinking(time: Long, textView: TextView, colorRes: Int) {
-        blinkJob?.cancel()
+    private fun startBlinking(time: Long, textView: TextView, altColorInt: Int) {
+        binding.toolBarLayout.visibility = View.GONE
 
-        val primaryTextColor = ContextCompat.getColor(this, R.color.primary_text)
-        val altColor = ContextCompat.getColor(this, colorRes)
+        previewStarting(true, isShowing = false)
+
+        blinkJob?.cancel()
+        val primaryTextColor = ContextCompat.getColor(this, R.color.black)
 
         blinkJob = CoroutineScope(Dispatchers.Main).launch {
             var isPrimary = true
             while (isActive) {
-                textView.setTextColor(if (isPrimary) primaryTextColor else altColor)
+                textView.setTextColor(if (isPrimary) primaryTextColor else altColorInt)
                 isPrimary = !isPrimary
                 delay(time)
             }
         }
+        isShowing = false
+    }
+
+    private fun onClickColor() {
+        (textColorViews + bgColorViews).forEach { view ->
+            view.setOnClickListener {
+                colorClicked(it)
+            }
+        }
+    }
+
+    private fun colorClicked(view: View) {
+        when (view.id) {
+            R.id.first_text_color -> applyColor(
+                Color.parseColor("#FFFFFF"),
+                binding.editTextLight.firstTextColor
+            )
+
+            R.id.second_text_color -> applyColor(
+                Color.parseColor("#24FDAF"),
+                binding.editTextLight.secondTextColor
+            )
+
+            R.id.thr_text_color -> applyColor(
+                Color.parseColor("#0094FF"),
+                binding.editTextLight.thrTextColor
+            )
+
+            R.id.four_text_color -> applyColor(
+                Color.parseColor("#FFEA2C"),
+                binding.editTextLight.fourTextColor
+            )
+
+            R.id.f_text_color -> applyColor(
+                Color.parseColor("#E85EFE"),
+                binding.editTextLight.fTextColor
+            )
+
+            R.id.six_text_color -> applyColor(
+                Color.parseColor("#FF395D"),
+                binding.editTextLight.sixTextColor
+            )
+
+            R.id.more_text_color -> showColorPicker()
+
+            R.id.more_bg_color -> showColorPicker(true)
+            R.id.first_bg_color -> applyColor(
+                Color.parseColor("#000000"),
+                binding.editTextLight.firstBgColor,
+                true
+            )
+
+            R.id.second_bg_color -> applyColor(
+                Color.parseColor("#410047"),
+                binding.editTextLight.secondBgColor,
+                true
+            )
+
+            R.id.thr_bg_color -> applyColor(
+                Color.parseColor("#940000"),
+                binding.editTextLight.thrBgColor,
+                true
+            )
+
+            R.id.four_bg_color -> applyColor(
+                Color.parseColor("#002B9B"),
+                binding.editTextLight.fourBgColor,
+                true
+            )
+
+            R.id.f_bg_color -> applyColor(
+                Color.parseColor("#C6CA00"),
+                binding.editTextLight.fBgColor,
+                true
+            )
+
+            R.id.six_bg_color -> applyColor(
+                Color.parseColor("#3E8C00"),
+                binding.editTextLight.sixBgColor,
+                true
+            )
+        }
+    }
+
+    private fun applyColor(color: Int, view: View, isBackground: Boolean = false) {
+        if (!isBackground) {
+            currentColor = color
+            binding.text.setTextColor(color)
+            clearClickedColor(textColorViews)
+        } else {
+            binding.main.setBackgroundColor(color)
+            clearClickedColor(bgColorViews)
+        }
+
+        view.setPadding(4)
+        view.setBackgroundResource(R.drawable.bg_color_clicked)
+    }
+
+    private fun clearClickedColor(views: List<View>) {
+        for (view in views) {
+            view.setPadding(0)
+            view.background = null
+        }
+    }
+
+    private fun View.setPadding(dp: Int) {
+        val px = (dp * context.resources.displayMetrics.density + 0.5f).toInt()
+        setPadding(px, px, px, px)
+    }
+
+    private fun showColorPicker(isBackground: Boolean = false) {
+        ColorPickerDialog.Builder(this)
+            .setTitle("ColorPickerDialog")
+            .setPositiveButton("Confirm", ColorEnvelopeListener { envelope, _ ->
+                val selectedColor = envelope.color
+                if (!isBackground) binding.text.setTextColor(selectedColor)
+                else binding.background.setBackgroundColor(selectedColor)
+            })
+            .setNegativeButton("Cancel") { dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
+            .attachAlphaSlideBar(true)
+            .attachBrightnessSlideBar(true)
+            .setBottomSpace(12)
+            .show()
+    }
+
+    private fun rotateTextView() {
+        binding.text.rotation = 90f
+        val rotateWith = binding.rotatedContainer.height
+        val rotateHeight = binding.rotatedContainer.width
+
+        val params = FrameLayout.LayoutParams(rotateWith, rotateHeight).apply {
+            gravity = Gravity.CENTER
+        }
+        binding.text.layoutParams = params
+    }
+
+    private fun updateAutoTextSize() {
+        val text = binding.editTextLight.textInput.text.toString()
+        val size = getTextSizeByPercentage(binding.text, text, textSize.toFloat())
+        binding.text.textSize = size
     }
 
 

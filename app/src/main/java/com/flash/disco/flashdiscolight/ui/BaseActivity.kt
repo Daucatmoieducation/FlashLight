@@ -123,4 +123,5 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
         return super.dispatchTouchEvent(ev)
     }
 
+
 }
