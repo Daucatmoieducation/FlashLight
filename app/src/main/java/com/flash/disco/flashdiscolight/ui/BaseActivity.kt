@@ -1,15 +1,19 @@
 package com.flash.disco.flashdiscolight.ui
 
 import android.content.Context
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowInsets
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.ui.geometry.Rect
 import androidx.core.content.getSystemService
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.viewbinding.ViewBinding
 
 @Suppress("DEPRECATION")
@@ -39,8 +43,22 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
         binding = getViewBinding()
         setContentView(binding.root)
 
+        window.statusBarColor = Color.TRANSPARENT
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.insetsController?.hide(WindowInsets.Type.navigationBars())
+        }
+        else{
+            hideNavigationBar()
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            v.setPadding(0, statusBarInsets.top, 0, 0)
+            insets
+        }
+
+
         setupBackPress()
-        hideNavigationBar()
         setUpViews()
         observeData()
         setupAds()
@@ -102,9 +120,7 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
             (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                     or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                     or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    or View.SYSTEM_UI_FLAG_FULLSCREEN)
+                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION)
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
