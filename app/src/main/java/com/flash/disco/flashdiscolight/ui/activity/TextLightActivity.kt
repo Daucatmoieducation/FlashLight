@@ -7,7 +7,11 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
 import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.R.drawable.ic_down
@@ -32,8 +36,22 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
     private var isShowing: Boolean = true
     private lateinit var textColorViews: List<View>
     private lateinit var bgColorViews: List<View>
+
+    private lateinit var bottomSheetBehavior: BottomSheetBehavior<FrameLayout>
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.standardBottomSheet) { view, insets ->
+            val topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            view.translationY = -topInset.toFloat()
+            insets
+        }
+
+        bottomSheetBehavior = BottomSheetBehavior.from(binding.standardBottomSheet)
+        bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+        bottomSheetBehavior.isDraggable = false
 
         setToolBar()
         binding.text.post {
@@ -70,12 +88,7 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
 
         textSize = binding.editTextLight.textSize.value.toInt()
 
-        val bottomSheetBehavior: BottomSheetBehavior<FrameLayout> =
-            BottomSheetBehavior.from(binding.standardBottomSheet)
 
-        bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
-
-        bottomSheetBehavior.isDraggable = false
 
         binding.toolBar.backButton.setOnClickListener {
             finish()
@@ -133,15 +146,15 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
     private fun showBottomSheet() {
         blinkJob?.cancel()
         binding.toolBarLayout.visibility = View.VISIBLE
-        BottomSheetBehavior.from(binding.standardBottomSheet).state =
+        bottomSheetBehavior.state =
             BottomSheetBehavior.STATE_EXPANDED
         binding.dragHandle.setImageResource(ic_down)
         binding.editTextLight.editTextLight.visibility = View.VISIBLE
-        binding.editTextLightLayout.setBackgroundResource(R.drawable.bg_text_light_edit)
+        binding.editTextLightLayout.setBackgroundResource(R.drawable.bg_edit_text_light)
     }
 
     private fun hideBottomSheet(isPreview: Boolean) {
-        BottomSheetBehavior.from(binding.standardBottomSheet).state =
+        bottomSheetBehavior.state =
             BottomSheetBehavior.STATE_COLLAPSED
         binding.dragHandle.setImageResource(ic_up)
         binding.editTextLight.editTextLight.visibility = View.GONE
@@ -316,7 +329,7 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
             .setPositiveButton("Confirm", ColorEnvelopeListener { envelope, _ ->
                 val selectedColor = envelope.color
                 if (!isBackground) binding.text.setTextColor(selectedColor)
-                else binding.background.setBackgroundColor(selectedColor)
+                else binding.main.setBackgroundColor(selectedColor)
             })
             .setNegativeButton("Cancel") { dialogInterface, _ ->
                 dialogInterface.dismiss()

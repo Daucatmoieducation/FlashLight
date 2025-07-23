@@ -58,6 +58,8 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
         }
 
 
+
+
         setupBackPress()
         setUpViews()
         observeData()
