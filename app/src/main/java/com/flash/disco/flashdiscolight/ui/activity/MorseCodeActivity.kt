@@ -38,6 +38,7 @@ class MorseCodeActivity : BaseActivity<ActivityMorseCodeBinding>() {
 
     private var isTransmitting = false
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -45,14 +46,32 @@ class MorseCodeActivity : BaseActivity<ActivityMorseCodeBinding>() {
 
     override fun setUpViews() {
         binding.backBtn.setOnClickListener {
+            transmissionJob?.cancel()
+            val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
+            val cameraId = cameraManager.cameraIdList.first()
+            cameraManager.setTorchMode(cameraId, false)
             finish()
+        }
+
+        binding.textInput.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus && isTransmitting) {
+                transmissionJob?.cancel()
+                transmissionJob = null
+                isTransmitting = false
+
+                val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
+                val cameraId = cameraManager.cameraIdList.first()
+                cameraManager.setTorchMode(cameraId, false)
+
+                binding.morseCode.text=""
+                binding.transmitTxt.text=getString(R.string.transmit)
+                binding.deactivateLayer.visibility = View.GONE
+            }
         }
 
         binding.textInput.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 val isEmpty = s.isNullOrBlank()
-                binding.morseCode.text=""
-                binding.transmitTxt.text=getString(R.string.transmit)
 
                 if (!isTransmitting) {
                     if (isEmpty)

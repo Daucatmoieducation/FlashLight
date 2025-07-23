@@ -39,6 +39,20 @@ class FlashLightActivity : BaseActivity<ActivityFlashLightBinding>() , SensorEve
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
     }
 
+    override fun onResume() {
+        super.onResume()
+        sensorManager.registerListener(
+            this,
+            sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER),
+            SensorManager.SENSOR_DELAY_UI
+        )
+        sensorManager.registerListener(
+            this,
+            sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD),
+            SensorManager.SENSOR_DELAY_UI
+        )
+    }
+
     override fun setUpViews() {
         val buttons = listOf(binding.sos, binding.flash, binding.dj)
 
