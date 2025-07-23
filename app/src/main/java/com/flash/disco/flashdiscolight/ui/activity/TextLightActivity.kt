@@ -38,16 +38,13 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
     private lateinit var bgColorViews: List<View>
 
     private lateinit var bottomSheetBehavior: BottomSheetBehavior<FrameLayout>
+    override val shouldApplyStatusBarPadding = false
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.standardBottomSheet) { view, insets ->
-            val topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
-            view.translationY = -topInset.toFloat()
-            insets
-        }
+
 
         bottomSheetBehavior = BottomSheetBehavior.from(binding.standardBottomSheet)
         bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -170,7 +167,7 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
         percentage: Float
     ): Float {
 
-        val scaleFactor = 0.4f
+        val scaleFactor = 0.5f
         val availableLength =
             textView.height.toFloat() - textView.paddingTop - textView.paddingBottom
         if (availableLength <= 0 || text.isEmpty()) return 10f

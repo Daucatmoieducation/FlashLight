@@ -27,6 +27,7 @@
             android:foregroundServiceType="camera"/>
         <activity
             android:name=".ui.activity.TextLightActivity"
+            android:windowSoftInputMode="adjustPan"
             android:exported="false" />
         <activity
             android:name=".ui.disco.DetailSirenActivity"
@@ -76,6 +77,7 @@
         <activity
             android:name=".ui.textLight.TextLightActivity"
             android:exported="true" />
+
     </application>
 
 </manifest>

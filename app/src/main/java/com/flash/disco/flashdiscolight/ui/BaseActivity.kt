@@ -19,7 +19,7 @@ import androidx.viewbinding.ViewBinding
 @Suppress("DEPRECATION")
 abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
     lateinit var binding: B
-
+    open val shouldApplyStatusBarPadding = true
     private fun setupBackPress() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
@@ -51,10 +51,12 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
         else{
             hideNavigationBar()
         }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-            v.setPadding(0, statusBarInsets.top, 0, 0)
-            insets
+        if (shouldApplyStatusBarPadding) {
+            ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+                val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+                v.setPadding(0, statusBarInsets.top, 0, 0)
+                insets
+            }
         }
 
 

@@ -40,30 +40,40 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/transparent"
+        android:fitsSystemWindows="true"
         app:behavior_hideable="false"
-        app:behavior_peekHeight="150dp"
+        app:behavior_peekHeight="160dp"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
         <LinearLayout
-            android:id="@+id/edit_text_light_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/bg_edit_text_light"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingTop="80dp">
 
-            <ImageView
-                android:id="@+id/drag_handle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <LinearLayout
                 android:layout_gravity="center_horizontal"
-                android:layout_marginVertical="8dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:src="@drawable/ic_down" />
+                android:id="@+id/edit_text_light_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edit_text_light"
+                android:orientation="vertical">
 
-            <include
-                android:id="@+id/edit_text_light"
-                layout="@layout/layout_edit_text_light" />
+                <ImageView
+                    android:id="@+id/drag_handle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginVertical="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:src="@drawable/ic_down" />
+
+                <include
+                    android:id="@+id/edit_text_light"
+                    layout="@layout/layout_edit_text_light" />
+            </LinearLayout>
+
         </LinearLayout>
 
     </FrameLayout>
