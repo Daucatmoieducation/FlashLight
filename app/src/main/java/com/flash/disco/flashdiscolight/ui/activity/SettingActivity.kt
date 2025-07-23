@@ -56,6 +56,6 @@ class SettingActivity : BaseActivity<ActivitySettingBinding>() {
             )
             isStayOn = !isStayOn
         }
-        binding.backButton.setOnClickListener { finish() }
+        binding.backBtn.setOnClickListener { finish() }
     }
 }
