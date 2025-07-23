@@ -1,13 +1,17 @@
 package com.flash.disco.flashdiscolight.ui.disco
 
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.view.View
 import com.flash.disco.flashdiscolight.databinding.ActivityDetailSirenBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import android.os.Handler
+import android.view.WindowInsets
 import android.widget.ImageView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class DetailSirenActivity : BaseActivity<ActivityDetailSirenBinding>() {
 
@@ -21,6 +25,12 @@ class DetailSirenActivity : BaseActivity<ActivityDetailSirenBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.backBtn) { v, insets ->
+            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            v.setPadding(0, statusBarInsets.top, 0, 0)
+            insets
+        }
     }
 
     override fun setUpViews() {

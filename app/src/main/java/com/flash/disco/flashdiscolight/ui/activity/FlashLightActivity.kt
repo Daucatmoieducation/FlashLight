@@ -146,18 +146,24 @@ class FlashLightActivity : BaseActivity<ActivityFlashLightBinding>() , SensorEve
         val cameraManager = getSystemService(Context.CAMERA_SERVICE) as CameraManager
         val cameraId = cameraManager.cameraIdList.first()
 
-        blinkJob = CoroutineScope(Dispatchers.Default).launch {
-            try {
-                while (isBlinking) {
-                    cameraManager.setTorchMode(cameraId, true)
-                    delay(flashOnDuration)
-                    cameraManager.setTorchMode(cameraId, false)
-                    delay(flashOffDuration)
+        if(flashOffDuration.toInt() == 0 ){
+            cameraManager.setTorchMode(cameraId,true)
+        }
+        else{
+            blinkJob = CoroutineScope(Dispatchers.Default).launch {
+                try {
+                    while (isBlinking) {
+                        cameraManager.setTorchMode(cameraId, true)
+                        delay(flashOnDuration)
+                        cameraManager.setTorchMode(cameraId, false)
+                        delay(flashOffDuration)
+                    }
+                } catch (e: CameraAccessException) {
+                    e.printStackTrace()
                 }
-            } catch (e: CameraAccessException) {
-                e.printStackTrace()
             }
         }
+
     }
 
     fun stopBlinking() {

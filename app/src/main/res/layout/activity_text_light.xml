@@ -4,71 +4,78 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/primary_background">
+    android:background="@color/primary_background"
+    android:fitsSystemWindows="true">
 
-    <LinearLayout
-        android:id="@+id/background"
+    <FrameLayout
+        android:id="@+id/tool_bar_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <include
+            android:id="@+id/tool_bar"
+            layout="@layout/tool_bar" />
+    </FrameLayout>
+
+
+    <FrameLayout
+        android:id="@+id/rotated_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
-        <FrameLayout
-            android:id="@+id/tool_bar_layout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <include
-                android:id="@+id/tool_bar"
-                layout="@layout/tool_bar" />
-        </FrameLayout>
+        android:gravity="center">
 
-
-        <FrameLayout
-            android:id="@+id/rotated_container"
+        <TextView
+            android:id="@+id/text"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center">
+            android:background="@color/transparent"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/primary_text" />
 
-            <TextView
-                android:id="@+id/text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:maxLines="1"
-                android:background="@color/transparent"
-                android:textColor="@color/primary_text" />
-        </FrameLayout>
-    </LinearLayout>
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/standard_bottom_sheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/transparent"
+        android:fitsSystemWindows="true"
         app:behavior_hideable="false"
-        app:behavior_peekHeight="150dp"
+        app:behavior_peekHeight="160dp"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
         <LinearLayout
-            android:id="@+id/edit_text_light_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="80dp"
-            android:background="@drawable/bg_text_light_edit"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingTop="80dp">
 
-            <ImageView
-                android:id="@+id/drag_handle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+            <LinearLayout
                 android:layout_gravity="center_horizontal"
-                android:layout_marginVertical="8dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:src="@drawable/ic_down" />
+                android:id="@+id/edit_text_light_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edit_text_light"
+                android:orientation="vertical">
 
-            <include
-                android:id="@+id/edit_text_light"
-                layout="@layout/layout_edit_text_light" />
+                <ImageView
+                    android:id="@+id/drag_handle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginVertical="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:src="@drawable/ic_down" />
+
+                <include
+                    android:id="@+id/edit_text_light"
+                    layout="@layout/layout_edit_text_light" />
+            </LinearLayout>
+
         </LinearLayout>
+
     </FrameLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
