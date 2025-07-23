@@ -54,7 +54,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(), SensorEventListener {
             }
             if (abs(azimuth - currentDegree) > 1) {
                 binding.compassLayout.rotation = -azimuth
-                binding.degree.text = "${azimuth.toInt()}"
+                binding.degree.text = "${azimuth.toInt()}+°"
                 binding.degreeText.text = getDirection(azimuth)
             }
 
