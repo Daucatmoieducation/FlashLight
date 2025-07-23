@@ -7,6 +7,7 @@ import android.view.View
 import com.flash.disco.flashdiscolight.databinding.ActivityDetailSirenBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import android.os.Handler
+import android.view.WindowManager
 import android.widget.ImageView
 
 class DetailSirenActivity : BaseActivity<ActivityDetailSirenBinding>() {
@@ -21,6 +22,17 @@ class DetailSirenActivity : BaseActivity<ActivityDetailSirenBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        window.apply {
+            // Cho phép layout tràn lên status bar
+            decorView.systemUiVisibility = (
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    )
+            // Làm status bar trong suốt
+            statusBarColor = Color.TRANSPARENT
+        }
+//        window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+
     }
 
     override fun setUpViews() {
