@@ -7,6 +7,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
 import com.flash.disco.flashdiscolight.R
@@ -132,12 +133,13 @@ class TextLightActivity : BaseActivity<ActivityTextLightBinding>() {
 
     private fun showBottomSheet() {
         blinkJob?.cancel()
-        binding.toolBarLayout.visibility = View.VISIBLE
+
         BottomSheetBehavior.from(binding.standardBottomSheet).state =
             BottomSheetBehavior.STATE_EXPANDED
         binding.dragHandle.setImageResource(ic_down)
         binding.editTextLight.editTextLight.visibility = View.VISIBLE
         binding.editTextLightLayout.setBackgroundResource(R.drawable.bg_text_light_edit)
+        binding.toolBarLayout.visibility = View.VISIBLE
     }
 
     private fun hideBottomSheet(isPreview: Boolean) {
