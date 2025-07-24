@@ -3,9 +3,6 @@ package com.flash.disco.flashdiscolight.ui.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.ActivityGetStartedBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 
