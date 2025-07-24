@@ -1,12 +1,15 @@
 package com.flash.disco.flashdiscolight.ui.activity
 
+import android.content.Context
 import android.content.Intent
+import android.hardware.camera2.CameraManager
 import android.os.Bundle
 import com.flash.disco.flashdiscolight.DemoActivity
 import com.flash.disco.flashdiscolight.databinding.ActivityHomeBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import com.flash.disco.flashdiscolight.ui.disco.DiscoLightActivity
 import com.flash.disco.flashdiscolight.ui.manager.CompassManager
+import com.flash.disco.flashdiscolight.utils.FlashSettings
 
 class HomeActivity : BaseActivity<ActivityHomeBinding>() {
 
@@ -26,6 +29,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
     override fun onResume() {
         super.onResume()
         compassManager.start()
+        checkSwitchState()
     }
 
 
@@ -64,6 +68,12 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>() {
         return ActivityHomeBinding.inflate(layoutInflater)
     }
 
-
-
+    private fun checkSwitchState(){
+        val isAutomaticOn = FlashSettings.get(this, "automatic")
+        if(isAutomaticOn){
+            val cameraManager= getSystemService(Context.CAMERA_SERVICE) as CameraManager
+            val cameraId=cameraManager.cameraIdList.first()
+            cameraManager.setTorchMode(cameraId,true)
+        }
+    }
 }
