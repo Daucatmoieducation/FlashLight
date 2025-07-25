@@ -26,13 +26,13 @@
         android:theme="@style/Theme.FlashDiscoLight"
         tools:targetApi="31">
         <activity
+            android:name=".ui.disco.DetailFlareActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.disco.DetailTilesActivity"
             android:exported="false" />
         <activity
             android:name=".ui.disco.DetailSyncActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailFlareActivity"
             android:exported="false" />
         <activity
             android:name=".DemoActivity"

@@ -38,22 +38,27 @@
             android:orientation="horizontal"
             android:layout_marginBottom="20dp"
             >
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
+                    android:id="@+id/flare"
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_flare"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/flare"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
             <View
@@ -66,17 +71,20 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_level"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/level"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
             <View
@@ -84,24 +92,28 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"/>
 
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_colors"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/colors"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
+
+
 
             <View
                 android:layout_width="0dp"
@@ -113,18 +125,23 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_strobe"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/strobe"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
+
+
 
         </LinearLayout>
 
@@ -140,19 +157,23 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:id="@+id/siren"
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_siren"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/siren"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
+
 
             <View
                 android:layout_width="0dp"
@@ -164,17 +185,20 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_smooth"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/smooth"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
             <View
@@ -182,23 +206,25 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"/>
 
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_shake"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/shake"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
             <View
@@ -211,22 +237,25 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_gradient"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/gradient"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
-
-
         </LinearLayout>
+
+
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -240,12 +269,14 @@
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
 
+
                 <ImageView
-                    android:id="@+id/tile"
+                    android:id="@+id/tiles"
                     android:layout_width="68dp"
                     android:layout_height="68dp"
-                    android:layout_marginBottom="8dp"
-                    android:src="@drawable/ic_tiles" />
+                    android:src="@drawable/ic_tiles"
+                    android:layout_marginBottom="8dp"/>
+
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -253,6 +284,8 @@
                     android:text="@string/tiles"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
+
             </LinearLayout>
 
 
@@ -287,25 +320,26 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"/>
 
-
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:id="@+id/disco"
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_disco"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/disco"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
             <View
@@ -318,23 +352,25 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal">
+
                 <ImageView
                     android:id="@+id/custom"
                     android:layout_width="68dp"
                     android:layout_height="68dp"
                     android:src="@drawable/ic_custom"
                     android:layout_marginBottom="8dp"/>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/custom"
                     android:textSize="14sp"
                     android:textColor="@color/white" />
+
             </LinearLayout>
 
-
-
         </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

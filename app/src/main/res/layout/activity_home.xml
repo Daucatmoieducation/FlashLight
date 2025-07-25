@@ -212,7 +212,6 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
                         android:text="Relaxing fluids"
                         android:textColor="#848484"
                         android:textSize="12dp" />
@@ -239,7 +238,6 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
                         android:text="Morse with flash"
                         android:textColor="#848484"
                         android:textSize="12dp" />

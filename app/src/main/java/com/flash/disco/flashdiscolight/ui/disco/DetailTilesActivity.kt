@@ -1,6 +1,7 @@
 package com.flash.disco.flashdiscolight.ui.disco
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -8,6 +9,8 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresPermission
@@ -21,6 +24,8 @@ import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.ActivityDetailTilesBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import com.flash.disco.flashdiscolight.ui.adapter.ColorAdapter
+import com.flash.disco.flashdiscolight.ui.data.ColorList
+import com.flash.disco.flashdiscolight.ui.manager.AudioAnalyzer
 import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.random.Random
@@ -29,8 +34,10 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
 
     private val numBoxes = 50
     private lateinit var adapter : ColorAdapter
-    private var audioRecord : AudioRecord?=null
-    private var isListening = false
+    private lateinit var analyzer: AudioAnalyzer
+    private var lastFlashTime = 0L
+    private val flashCooldown = 200L
+
 
 
 
@@ -42,77 +49,48 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.backBtn) { v, insets ->
+            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            val navigationBar = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            v.setPadding(0, statusBarInsets.top, 0, 0)
+            insets
+        }
+        window.attributes.screenBrightness = 1f
+
     }
 
+
+    @RequiresPermission(Manifest.permission.RECORD_AUDIO)
     override fun setUpViews() {
         super.setUpViews()
         binding.backBtn.setOnClickListener {
             finish()
+            analyzer.stop()
         }
 
-        binding.colorTiles.setLayoutManager(GridLayoutManager(this, 5))
-        adapter= ColorAdapter(generateRandomColors(numBoxes).toMutableList())
+        val layoutManager=object : GridLayoutManager(this, 5){
+            override fun canScrollVertically(): Boolean {
+                return false
+            }
+        }
+
+        binding.colorTiles.setLayoutManager(layoutManager)
+        adapter= ColorAdapter(List(numBoxes) { Color.BLACK }.toMutableList())
         binding.colorTiles.adapter=adapter
 
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            startListeningToSound()
-        } else {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 101)
-        }
-    }
-
-    private fun generateRandomColors(count:Int): List<Int>{
-        return List(count){
-            Color.argb(255, Random.nextInt(256), Random.nextInt(256), Random.nextInt(256))
-        }
-
-    }
-
-    @RequiresPermission(Manifest.permission.RECORD_AUDIO)
-    private fun startListeningToSound(){
-        val sampleRate = 44100
-        val bufferSize = AudioRecord.getMinBufferSize(
-            sampleRate,
-            AudioFormat.CHANNEL_IN_MONO,
-            AudioFormat.ENCODING_PCM_16BIT
-        )
-
-        audioRecord=AudioRecord(
-            MediaRecorder.AudioSource.MIC,
-            sampleRate,
-            AudioFormat.CHANNEL_IN_MONO,
-            AudioFormat.ENCODING_PCM_16BIT,
-            bufferSize
-        )
-
-        val audioBuffer = ShortArray(bufferSize)
-        audioRecord?.startRecording()
-
-        Thread{
-            while (isListening){
-                val readCount = audioRecord?.read(audioBuffer,0,bufferSize) ?:0
-                if(readCount>0){
-                    val amplitude=audioBuffer.take(readCount).map { it.toInt()}.sumOf{it*it}/readCount
-                    val volume=sqrt(amplitude.toDouble())
-
-                    if(volume>1000){
-                        runOnUiThread {
-                            val newColors=generateRandomColors(numBoxes)
-                            adapter.updateColors(newColors)
-                        }
-
-                    }
+        analyzer = AudioAnalyzer { volume ->
+            val now = System.currentTimeMillis()
+            if (volume > 1000 && now - lastFlashTime > flashCooldown) {
+                lastFlashTime=now
+                runOnUiThread {
+                    adapter.flashRandomColors(volume.toDouble())
                 }
-                Thread.sleep(100)
             }
-        }.start()
+        }
+        analyzer.start()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        isListening=false
-        audioRecord?.stop()
-        audioRecord?.release()
-        audioRecord=null
-    }
+
 }
