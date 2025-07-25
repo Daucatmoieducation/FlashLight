@@ -1,6 +1,7 @@
 package com.flash.disco.flashdiscolight.ui.activity
 
 import android.Manifest
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,6 +12,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.ActivityFlashCallBinding
@@ -24,8 +26,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.Calendar
 import kotlin.jvm.java
 import kotlin.reflect.KMutableProperty0
+import com.google.android.material.timepicker.MaterialTimePicker
+import com.google.android.material.timepicker.TimeFormat
 
 class FlashCallActivity : BaseActivity<ActivityFlashCallBinding>() {
     private var incomingPhoneOn=false
@@ -75,6 +80,12 @@ class FlashCallActivity : BaseActivity<ActivityFlashCallBinding>() {
 
         binding.switchAllDay.setOnClickListener {
             setUpSwitch(binding.switchAllDay,binding.thumbAllDay,::allDayOn,"allDay")
+            if(allDayOn){
+                binding.timeLayout.visibility=View.GONE
+            }
+            else{
+                binding.timeLayout.visibility=View.VISIBLE
+            }
         }
 
         binding.sliderFlashOn.addOnChangeListener { slider, value, fromUser ->
@@ -123,6 +134,18 @@ class FlashCallActivity : BaseActivity<ActivityFlashCallBinding>() {
                 binding.testBtn.text= getString(R.string.test)
             }
 
+        }
+
+        binding.timeStart.setOnClickListener {
+            showTimePickerDialog(binding.timeStart){timeStart->
+                FlashSettings.save(this,"timeStart",timeStart)
+            }
+        }
+
+        binding.timeEnd.setOnClickListener {
+            showTimePickerDialog(binding.timeEnd) { timeEnd ->
+                FlashSettings.save(this, "timeEnd", timeEnd)
+            }
         }
 
         binding.backBtn.setOnClickListener {
@@ -199,12 +222,24 @@ class FlashCallActivity : BaseActivity<ActivityFlashCallBinding>() {
             muteOn = FlashSettings.get(this, "mute")
             batteryOn = FlashSettings.get(this, "battery")
             allDayOn = FlashSettings.get(this, "allDay")
+            val timeStart=FlashSettings.getTime(this,"timeStart")
+            val timeEnd=FlashSettings.getTime(this,"timeEnd")
 
             setSwitchUI(binding.switchIncoming, binding.thumbImcomingPhone, incomingPhoneOn)
             setSwitchUI(binding.switchVibrate, binding.thumbVibrate, vibrateOn)
             setSwitchUI(binding.switchMute, binding.thumbMute, muteOn)
             setSwitchUI(binding.switchBattery, binding.thumbBattery, batteryOn)
             setSwitchUI(binding.switchAllDay, binding.thumbAllDay, allDayOn)
+
+            binding.timeStart.text=timeStart
+            binding.timeEnd.text=timeEnd
+
+            if(allDayOn){
+                binding.timeLayout.visibility=View.GONE
+            }
+            else {
+                binding.timeLayout.visibility = View.VISIBLE
+            }
         }
     }
 
@@ -216,5 +251,26 @@ class FlashCallActivity : BaseActivity<ActivityFlashCallBinding>() {
             .setDuration(200)
             .start()
         switch.setBackgroundResource(if (isOn) R.drawable.bg_switch_on else R.drawable.bg_switch_off)
+    }
+
+    private fun showTimePickerDialog(timeText: TextView, onTimeSelected: (String) -> Unit){
+        val picker = MaterialTimePicker.Builder()
+            .setTimeFormat(TimeFormat.CLOCK_24H)
+            .setHour(12)
+            .setMinute(0)
+            .setTitleText("Chọn thời gian")
+            .build()
+
+        var time = ""
+
+        picker.show(supportFragmentManager, "MATERIAL_TIME_PICKER")
+
+        picker.addOnPositiveButtonClickListener {
+            val hour = picker.hour
+            val minute = picker.minute
+            time = String.format("%02d:%02d", hour, minute)
+            timeText.text = time
+            onTimeSelected(time)
+        }
     }
 }

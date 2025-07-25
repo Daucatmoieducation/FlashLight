@@ -71,4 +71,6 @@
     <string name="test">TEST</string>
     <string name="stop">STOP</string>
     <string name="text_size">Text size</string>
+    <string name="start">Start</string>
+    <string name="end">End</string>
 </resources>

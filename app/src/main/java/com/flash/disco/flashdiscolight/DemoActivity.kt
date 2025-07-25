@@ -15,6 +15,9 @@ class DemoActivity : BaseActivity<ActivityDemoBinding>() {
 
     override fun setUpViews() {
         super.setUpViews()
+        binding.backBtn.setOnClickListener {
+            finish()
+        }
 
     }
 

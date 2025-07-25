@@ -30,10 +30,12 @@ class ColorAdapter(private val colors: MutableList<Int>) : RecyclerView.Adapter<
 
         val layoutPrams=holder.itemView.layoutParams
         val spanCount=5
+
         val screenWidth=holder.itemView.context.resources.displayMetrics.widthPixels
         val screenHeight=holder.itemView.context.resources.displayMetrics.heightPixels
+
         val itemSizeWidth=screenWidth/spanCount
-        val itemSizeHeight=screenHeight/ 10
+        val itemSizeHeight=screenHeight/ 9
 
         layoutPrams.width=itemSizeWidth
         layoutPrams.height=itemSizeHeight

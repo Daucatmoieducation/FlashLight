@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraManager
+import android.icu.util.Calendar
 import android.media.AudioManager
 import android.os.BatteryManager
 import android.os.Build
@@ -15,6 +16,7 @@ import android.os.Looper
 import android.telephony.PhoneStateListener
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
+import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import com.flash.disco.flashdiscolight.utils.FlashSettings
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +24,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.logging.SimpleFormatter
 
 class FlashMonitorService : Service() {
     companion object{
@@ -34,6 +39,8 @@ class FlashMonitorService : Service() {
     private var isBlinking = false
     private var blinkJob: Job? = null
 
+    private val context = this@FlashMonitorService
+
 
     override fun onCreate() {
         super.onCreate()
@@ -41,10 +48,33 @@ class FlashMonitorService : Service() {
         startForegroundNotification()
     }
 
+    @RequiresApi(Build.VERSION_CODES.N)
+    private fun isBlinkTimeRange(): Boolean{
+        val startTime= FlashSettings.getTime(context,"timeStart")
+        val endTime= FlashSettings.getTime(context,"timeEnd")
+        if(startTime.isEmpty()||endTime.isEmpty()) return false
+        val formatter= SimpleDateFormat("HH:mm",Locale.getDefault())
+        val nowCalendar= Calendar.getInstance()
+        val nowStr=formatter.format(nowCalendar.time)
+
+        val now=formatter.parse(nowStr)
+        val start=formatter.parse(startTime)
+        val end=formatter.parse(endTime)
+
+        return if (start.before(end)) {
+            now.after(start) && now.before(end)
+        } else {
+            now.after(start) || now.before(end)
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.N)
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if(!isRunning){
             isRunning=true
+
             flashAlertOnCall()
+            flashByTimeRange()
         }
         return START_STICKY
     }
@@ -52,12 +82,10 @@ class FlashMonitorService : Service() {
     private val checkConditionRunnable= object : Runnable {
         override fun run() {
 
-            val context = this@FlashMonitorService
             val incomingPhoneOn= FlashSettings.get(context,"incoming")
             val vibrateOn= FlashSettings.get(context,"vibrate")
             val muteOn= FlashSettings.get(context,"mute")
             val batteryOn= FlashSettings.get(context,"battery")
-            val allDayOn= FlashSettings.get(context,"allDay")
 
             val flashOn=FlashSettings.getValue(context,"FlashOn")
             val flashOff=FlashSettings.getValue(context,"FlashOff")
@@ -125,6 +153,27 @@ class FlashMonitorService : Service() {
         else{
             telephonyManager.listen(phoneStateListener, PhoneStateListener.LISTEN_CALL_STATE)
         }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.N)
+    private fun flashByTimeRange() {
+        handler.post(object : Runnable {
+            override fun run() {
+                val allDayOn = FlashSettings.get(context, "allDay")
+                val flashOn = FlashSettings.getValue(context, "FlashOn")
+                val flashOff = FlashSettings.getValue(context, "FlashOff")
+
+                val shouldBlink = allDayOn && isBlinkTimeRange()
+
+                if (shouldBlink) {
+                    startBlinking(flashOn.toLong(), flashOff.toLong())
+                } else {
+                    stopBlinking()
+                }
+
+                handler.postDelayed(this, 1000)
+            }
+        })
     }
 
     fun startBlinking(flashOnDuration: Long, flashOffDuration: Long) {

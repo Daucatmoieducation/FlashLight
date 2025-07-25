@@ -39,8 +39,6 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
     private val flashCooldown = 200L
 
 
-
-
     override fun getViewBinding(): ActivityDetailTilesBinding {
         return ActivityDetailTilesBinding.inflate(layoutInflater)
     }
@@ -53,7 +51,6 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
         ViewCompat.setOnApplyWindowInsetsListener(binding.backBtn) { v, insets ->
             val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-            val navigationBar = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
             v.setPadding(0, statusBarInsets.top, 0, 0)
             insets
         }

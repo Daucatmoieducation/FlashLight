@@ -17,9 +17,19 @@ object FlashSettings {
         prefs.edit { putInt(key, value) }
     }
 
+    fun save (context: Context, key: String, value: String){
+        val prefs=context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit { putString(key, value) }
+    }
+
     fun get (context: Context, key: String): Boolean {
         val prefs=context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         return prefs.getBoolean(key, false)
+    }
+
+    fun getTime (context: Context, key: String): String {
+        val prefs=context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getString(key, "") ?: ""
     }
 
     fun getValue (context: Context, key: String): Int {
