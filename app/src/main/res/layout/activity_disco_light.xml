@@ -25,6 +25,7 @@
                 android:src="@drawable/ic_return_arrow"
                 android:layout_marginEnd="8dp"/>
             <TextView
+                android:includeFontPadding="false"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/disco_light"
@@ -67,6 +68,7 @@
                 android:layout_weight="1"/>
 
             <LinearLayout
+                android:id="@+id/level"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -93,6 +95,7 @@
                 android:layout_weight="1"/>
 
             <LinearLayout
+                android:id="@+id/color"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -121,6 +124,7 @@
                 android:layout_weight="1"/>
 
             <LinearLayout
+                android:id="@+id/strobe"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -181,6 +185,7 @@
                 android:layout_weight="1"/>
 
             <LinearLayout
+                android:id="@+id/smooth"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -207,6 +212,7 @@
                 android:layout_weight="1"/>
 
             <LinearLayout
+                android:id="@+id/shake"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -233,6 +239,7 @@
                 android:layout_weight="1"/>
 
             <LinearLayout
+                android:id="@+id/gradient"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"

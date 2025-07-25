@@ -7,6 +7,8 @@
     android:background="@color/primary_background"
     tools:context=".ui.disco.DetailFlareActivity">
 
+
+
     <ImageView
         android:id="@+id/back_button"
         android:layout_width="wrap_content"

@@ -35,6 +35,18 @@
             android:name=".ui.disco.DetailSyncActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.disco.DetailShakeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.disco.DetailStrobeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.disco.DetailSmoothActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.disco.DetailGradientActivity"
+            android:exported="false" />
+        <activity
             android:name=".DemoActivity"
             android:exported="false" />
 
@@ -55,7 +67,13 @@
             android:name=".ui.disco.DetailSirenActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.disco.DetailLevelActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.disco.DetailCustomActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.disco.DetailColorActivity"
             android:exported="false" />
         <activity
             android:name=".ui.disco.DetailDiscoActivity"
