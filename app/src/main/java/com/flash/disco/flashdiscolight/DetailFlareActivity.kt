@@ -30,7 +30,7 @@ class DetailFlareActivity : BaseActivity<ActivityDetailFlareBinding>() {
 
         analyzer = AudioAnalyzer { volume ->
             runOnUiThread{
-                if(volume>1000) flashScreen()
+                if(volume>1000) flashScreen(volume)
             }
         }
         analyzer.start()
