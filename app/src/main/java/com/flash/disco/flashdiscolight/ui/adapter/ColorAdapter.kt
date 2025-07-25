@@ -1,5 +1,6 @@
 package com.flash.disco.flashdiscolight.ui.adapter
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,6 +31,7 @@ class ColorAdapter(private val colors: MutableList<Int>) : RecyclerView.Adapter<
 
     inner class ColorViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
+    @SuppressLint("NotifyDataSetChanged")
     fun updateColors(newColors: List<Int>) {
         colors.clear()
         colors.addAll(newColors)

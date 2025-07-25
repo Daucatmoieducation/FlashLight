@@ -15,11 +15,7 @@ class DemoActivity : BaseActivity<ActivityDemoBinding>() {
     }
 
     override fun setUpViews() {
-        val recyclerView = binding.recyclerViewDemo
         super.setUpViews()
-
-        recyclerView.layoutManager = GridLayoutManager(this,7)
-        recyclerView.adapter = ColorAdapter(textLightColorList){         }
 
     }
 

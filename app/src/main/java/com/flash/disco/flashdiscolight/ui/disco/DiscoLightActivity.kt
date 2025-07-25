@@ -31,6 +31,16 @@ class DiscoLightActivity : BaseActivity<ActivityDiscoLightBinding>() {
             startActivity(Intent(this, DetailSirenActivity::class.java))
         }
 
+        binding.tile.setOnClickListener {
+            if(ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)== PackageManager.PERMISSION_GRANTED){
+                startActivity(Intent(this, DetailTilesActivity::class.java))
+            }
+            else{
+                val dialog = PermissionMicroFragment()
+                dialog.show(supportFragmentManager, "PermissionMicroDialog")
+            }
+        }
+
         binding.backBtn.setOnClickListener {
             finish()
         }

@@ -21,13 +21,17 @@ import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.ActivityDetailTilesBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
 import com.flash.disco.flashdiscolight.ui.adapter.ColorAdapter
+import kotlin.math.abs
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
 
     private val numBoxes = 50
-    private var recorder : MediaRecorder? =null
-    private lateinit var soundCheckRunnable: Runnable
+    private lateinit var adapter : ColorAdapter
+    private var audioRecord : AudioRecord?=null
+    private var isListening = false
+
 
 
     override fun getViewBinding(): ActivityDetailTilesBinding {
@@ -47,10 +51,14 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
         }
 
         binding.colorTiles.setLayoutManager(GridLayoutManager(this, 5))
-        val adapter= ColorAdapter(generateRandomColors(numBoxes).toMutableList())
+        adapter= ColorAdapter(generateRandomColors(numBoxes).toMutableList())
         binding.colorTiles.adapter=adapter
 
-
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startListeningToSound()
+        } else {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 101)
+        }
     }
 
     private fun generateRandomColors(count:Int): List<Int>{
@@ -69,7 +77,7 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
             AudioFormat.ENCODING_PCM_16BIT
         )
 
-        val audioRecord=AudioRecord(
+        audioRecord=AudioRecord(
             MediaRecorder.AudioSource.MIC,
             sampleRate,
             AudioFormat.CHANNEL_IN_MONO,
@@ -78,11 +86,33 @@ class DetailTilesActivity : BaseActivity<ActivityDetailTilesBinding>() {
         )
 
         val audioBuffer = ShortArray(bufferSize)
-        audioRecord.startRecording()
+        audioRecord?.startRecording()
 
         Thread{
-            while (true){
-                val readSamples = audioRecord.read(audioBuffer,0,bufferSize)
-        }
+            while (isListening){
+                val readCount = audioRecord?.read(audioBuffer,0,bufferSize) ?:0
+                if(readCount>0){
+                    val amplitude=audioBuffer.take(readCount).map { it.toInt()}.sumOf{it*it}/readCount
+                    val volume=sqrt(amplitude.toDouble())
+
+                    if(volume>1000){
+                        runOnUiThread {
+                            val newColors=generateRandomColors(numBoxes)
+                            adapter.updateColors(newColors)
+                        }
+
+                    }
+                }
+                Thread.sleep(100)
+            }
+        }.start()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        isListening=false
+        audioRecord?.stop()
+        audioRecord?.release()
+        audioRecord=null
     }
 }
