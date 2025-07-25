@@ -1,11 +1,13 @@
 package com.flash.disco.flashdiscolight.ui.disco
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.core.content.ContextCompat
+import com.flash.disco.flashdiscolight.DetailFlareActivity
 import com.flash.disco.flashdiscolight.R
 import com.flash.disco.flashdiscolight.databinding.ActivityDiscoLightBinding
 import com.flash.disco.flashdiscolight.ui.BaseActivity
@@ -17,14 +19,13 @@ class DiscoLightActivity : BaseActivity<ActivityDiscoLightBinding>() {
     override fun getViewBinding(): ActivityDiscoLightBinding = ActivityDiscoLightBinding.inflate(layoutInflater)
 
     override fun setUpViews() {
+
+        binding.flare.setOnClickListener{
+            handleRecordAudioPermission(DetailFlareActivity::class.java)
+        }
+
         binding.disco.setOnClickListener {
-            if(ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)== PackageManager.PERMISSION_GRANTED){
-                startActivity(Intent(this, DetailDiscoActivity::class.java))
-            }
-            else{
-                val dialog = PermissionMicroFragment()
-                dialog.show(supportFragmentManager, "PermissionMicroDialog")
-            }
+            handleRecordAudioPermission(DetailDiscoActivity::class.java)
         }
 
         binding.siren.setOnClickListener {
@@ -33,6 +34,17 @@ class DiscoLightActivity : BaseActivity<ActivityDiscoLightBinding>() {
 
         binding.backBtn.setOnClickListener {
             finish()
+        }
+    }
+
+    private fun handleRecordAudioPermission(activityClass: Class<out Activity>) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            startActivity(Intent(this, activityClass))
+        } else {
+            val dialog = PermissionMicroFragment()
+            dialog.show(supportFragmentManager, "PermissionMicroDialog")
         }
     }
 }
