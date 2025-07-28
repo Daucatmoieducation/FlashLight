@@ -17,6 +17,7 @@ class DetailGradientActivity : BaseActivity<ActivityDetailGradientBinding>() {
     private lateinit var analyzer: AudioAnalyzer
     private var isFlashing = false
     private var lastSoundTime = 0L
+    private var gradientMode =0
 
 
     @RequiresPermission(Manifest.permission.RECORD_AUDIO)
@@ -45,6 +46,12 @@ class DetailGradientActivity : BaseActivity<ActivityDetailGradientBinding>() {
         binding.backButton.setOnClickListener {
             finish()
             analyzer.stop()
+        }
+
+        binding.gradientModeTxt.setOnClickListener {
+            gradientMode = (gradientMode + 1) % 3
+            binding.gradientModeTxt.text="${gradientMode+1}"
+            gradientBackgroundView.switchGradientMode()
         }
 
     }

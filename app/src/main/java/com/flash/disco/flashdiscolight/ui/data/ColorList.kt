@@ -23,8 +23,8 @@ object ColorList {
         Color.parseColor("#FFA500"),
         Color.parseColor("#800080"),
         Color.parseColor("#008080"),
-        Color.WHITE,
-        Color.GRAY,
-        Color.BLACK
+        Color.parseColor("#FF03DAC5"),
+        Color.parseColor("#FFBB86FC"),
+        Color.parseColor("#FF018786")
     )
 }
