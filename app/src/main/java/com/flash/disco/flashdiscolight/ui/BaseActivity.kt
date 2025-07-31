@@ -1,25 +1,17 @@
 package com.flash.disco.flashdiscolight.ui
 
 import android.content.Context
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.MotionEvent
-import android.view.View
-import android.view.WindowInsets
 import android.view.inputmethod.InputMethodManager
-import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.getSystemService
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.viewbinding.ViewBinding
 
 @Suppress("DEPRECATION")
 abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
     lateinit var binding: B
-    open val shouldApplyStatusBarPadding = true
+
     private fun setupBackPress() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
@@ -43,29 +35,22 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
         binding = getViewBinding()
         setContentView(binding.root)
 
-        window.statusBarColor = Color.TRANSPARENT
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.insetsController?.hide(WindowInsets.Type.navigationBars())
-        }
-        else{
-            hideNavigationBar()
-        }
-        if (shouldApplyStatusBarPadding) {
-            ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-                val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-                v.setPadding(0, statusBarInsets.top, 0, 0)
-                insets
-            }
-        }
-
-
-
-
         setupBackPress()
+
         setUpViews()
         observeData()
         setupAds()
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.action == MotionEvent.ACTION_DOWN) {
+            currentFocus?.let { view ->
+                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.hideSoftInputFromWindow(view.windowToken, 0)
+                view.clearFocus()
+            }
+        }
+        return super.dispatchTouchEvent(event)
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -117,31 +102,5 @@ abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
     open fun setUpViews() {}
 
     open fun observeData() {}
-
-
-    protected fun hideNavigationBar() {
-        window.decorView.systemUiVisibility =
-            (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                    or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION)
-    }
-
-    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        if (ev.action == MotionEvent.ACTION_DOWN) {
-            val v = currentFocus
-            if (v is EditText) {
-                val outRect = android.graphics.Rect()
-                v.getGlobalVisibleRect(outRect)
-                if (!outRect.contains(ev.rawX.toInt(), ev.rawY.toInt())) {
-                    v.clearFocus()
-                    val imm = getSystemService<InputMethodManager>()
-                    imm?.hideSoftInputFromWindow(v.windowToken, 0)
-                }
-            }
-        }
-        return super.dispatchTouchEvent(ev)
-    }
-
 
 }

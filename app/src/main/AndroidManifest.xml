@@ -2,17 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
 
     <uses-feature
-        android:name="android.hardware.camera"
-        android:required="false" />
-
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="true" />
 
     <application
         android:name=".FlashDiscoLightApplication"
@@ -26,70 +21,21 @@
         android:theme="@style/Theme.FlashDiscoLight"
         tools:targetApi="31">
         <activity
-            android:name=".ui.disco.DetailFlareActivity"
+            android:name=".StrobeActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.disco.DetailTilesActivity"
+            android:name=".SmoothActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.disco.DetailSyncActivity"
+            android:name=".ColorsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.disco.DetailShakeActivity"
+            android:name=".FlareActivity"
             android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailStrobeActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailSmoothActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailGradientActivity"
-            android:exported="false" />
-        <activity
-            android:name=".DemoActivity"
-            android:exported="false" />
-
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
-
-        <service
-            android:name=".service.FlashMonitorService"
-            android:exported="false"
-            android:foregroundServiceType="camera" />
-
         <activity
             android:name=".ui.activity.TextLightActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
-        <activity
-            android:name=".ui.disco.DetailSirenActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailLevelActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailCustomActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailColorActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.disco.DetailDiscoActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.FlashCallActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.FlashLightActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.MorseCodeActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.SettingActivity"
-            android:exported="false" />
         <activity
             android:name=".ui.activity.HomeActivity"
             android:exported="false" />
@@ -112,11 +58,8 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.disco.DiscoLightActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.textLight.TextLightActivity"
-            android:exported="true" />
+            android:exported="false" />
     </application>
 
 </manifest>

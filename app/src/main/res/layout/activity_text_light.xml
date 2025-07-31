@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -17,63 +18,220 @@
             layout="@layout/tool_bar" />
     </FrameLayout>
 
+    <TextView
+        android:id="@+id/your_text"
+        android:layout_width="635dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:maxLines="1"
+        android:rotation="90"
+        android:text="@string/your_text"
+        android:textColor="@color/white"
+        android:textSize="20dp" />
+
 
     <FrameLayout
-        android:id="@+id/rotated_container"
+        android:id="@+id/bottom_sheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center">
-
-        <TextView
-            android:id="@+id/text"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/transparent"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textColor="@color/primary_text" />
-    </FrameLayout>
-
-    <FrameLayout
-        android:id="@+id/standard_bottom_sheet"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/transparent"
+        android:fitsSystemWindows="true"
         app:behavior_hideable="false"
-        app:behavior_peekHeight="160dp"
+        app:behavior_peekHeight="130dp"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:paddingTop="80dp">
+            android:layout_marginTop="?attr/actionBarSize"
+            android:background="@drawable/bg_edit_text_light"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_gravity="center_horizontal"
-                android:id="@+id/edit_text_light_layout"
+            <ImageView
+                android:id="@+id/drag_handle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                app:srcCompat="@drawable/ic_down" />
+
+            <EditText
+                android:id="@+id/text_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/your_text"
+                android:padding="12dp"
+                android:textColorHint="@color/primary_text" />
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_edit_text_light"
-                android:orientation="vertical">
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/text_color"
+                android:textColor="@color/primary_text"
+                android:textSize="14sp" />
 
-                <ImageView
-                    android:id="@+id/drag_handle"
-                    android:layout_width="match_parent"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/text_color_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                tools:itemCount="1"
+                tools:listitem="@layout/item_color" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/background_color"
+                android:textColor="@color/primary_text"
+                android:textSize="14sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/bg_color_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                tools:itemCount="1"
+                tools:listitem="@layout/item_color" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:paddingHorizontal="12dp">
+
+                <TextView
+                    android:id="@+id/text_size"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:src="@drawable/ic_down" />
+                    android:text="@string/text_size"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp" />
 
-                <include
-                    android:id="@+id/edit_text_light"
-                    layout="@layout/layout_edit_text_light" />
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/text_size_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/_6"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp" />
             </LinearLayout>
 
-        </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@+id/text_size_slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stepSize="1"
+                android:value="6"
+                android:valueFrom="1"
+                android:valueTo="10"
+                app:haloColor="@color/white"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/white"
+                app:tickVisible="false"
+                app:trackColorActive="#31C76D"
+                app:trackColorInactive="@color/white" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp">
+
+                <TextView
+                    android:id="@+id/brightness"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/brightness"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/brightnessValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/_60"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/brightness_slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stepSize="1"
+                android:value="60"
+                android:valueFrom="1"
+                android:valueTo="100"
+                app:haloColor="@color/white"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/white"
+                app:tickVisible="false"
+                app:trackColorActive="#31C76D"
+                app:trackColorInactive="@color/white" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp">
+
+                <TextView
+                    android:id="@+id/speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/speed"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/speed_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/_6"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/speed_slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stepSize="1"
+                android:value="6"
+                android:valueFrom="1"
+                android:valueTo="10"
+                app:haloColor="@color/white"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/white"
+                app:tickVisible="false"
+                app:trackColorActive="#31C76D"
+                app:trackColorInactive="@color/white" />
+
+        </LinearLayout>
     </FrameLayout>
+
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
